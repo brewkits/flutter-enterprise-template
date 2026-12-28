@@ -1,6 +1,6 @@
 name: core_storage
 description: "Encrypted database (Drift), secure key-value storage and the first-launch marker."
-version: 1.0.0
+version: 1.1.0
 publish_to: 'none'
 
 environment:

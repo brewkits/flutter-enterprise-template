@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Package version or tag (e.g. flutter_base-v1.0.0), or commit.
+      description: Package version or tag (e.g. flutter_base-v1.1.0), or commit.
     validations:
       required: true
   - type: textarea

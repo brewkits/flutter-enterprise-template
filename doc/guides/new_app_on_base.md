@@ -19,7 +19,7 @@ Two ways, both keeping `packages/` untouched:
 
 - **In its own repository** (recommended once a version is tagged): depend
   on the packages by tag. `dart run tools/consumer_deps.dart --ref
-  flutter_base-v1.0.0 flutter_base_runtime` prints the `dependencies:` and
+  flutter_base-v1.1.0 flutter_base_runtime` prints the `dependencies:` and
   `dependency_overrides:` blocks to paste; the overrides are required
   ([why](../processes/releasing_the_library.md#how-apps-get-the-packages)).
   Updating the base is changing the tag. Skip the workspace steps below

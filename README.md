@@ -5,7 +5,7 @@
 **A modular Flutter foundation for commercial Android and iOS apps**
 
 [![CI](https://github.com/brewkits/flutter-enterprise-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brewkits/flutter-enterprise-template/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-1.0.0-2563EB?style=flat-square)](https://github.com/brewkits/flutter-enterprise-template/releases)
+[![Release](https://img.shields.io/badge/Release-1.1.0-2563EB?style=flat-square)](https://github.com/brewkits/flutter-enterprise-template/releases)
 [![Flutter](https://img.shields.io/badge/Flutter-3.44.9-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Platforms](https://img.shields.io/badge/Platforms-Android%208.0%2B%20%7C%20iOS%2015.6%2B-1F2937?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2563EB?style=flat-square)](LICENSE)
@@ -140,7 +140,7 @@ whole workspace: `fvm exec dart run melos run gen`.
 prints the blocks for your `pubspec.yaml`:
 
 ```bash
-dart run tools/consumer_deps.dart --ref flutter_base-v1.0.0 flutter_base_runtime
+dart run tools/consumer_deps.dart --ref flutter_base-v1.1.0 flutter_base_runtime
 ```
 
 The [app guide](doc/guides/new_app_on_base.md) goes from here to a store

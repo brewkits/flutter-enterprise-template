@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2026-12-28
 
 ### Added
 - `OutboxPurposes`: a user can turn off everything sent for one purpose, such

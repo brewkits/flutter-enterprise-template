@@ -4,7 +4,7 @@
 /// Prints the pubspec blocks an app in **another repository** needs to use
 /// flutter_base packages at a release tag.
 ///
-///   dart run tools/consumer_deps.dart --ref flutter_base-v1.0.0 flutter_base_runtime flutter_base_firebase
+///   dart run tools/consumer_deps.dart --ref flutter_base-v1.1.0 flutter_base_runtime flutter_base_firebase
 ///
 /// Inside this workspace the packages depend on each other as `name: any`,
 /// which the workspace resolves locally. Outside it, `any` would be looked up

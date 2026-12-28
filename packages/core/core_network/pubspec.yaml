@@ -1,6 +1,6 @@
 name: core_network
 description: "The HTTP client and its interceptors, offline cache and outbox, session refresh, certificate pinning, background sync and signed OTA modules."
-version: 1.0.0
+version: 1.1.0
 publish_to: 'none'
 
 environment:
