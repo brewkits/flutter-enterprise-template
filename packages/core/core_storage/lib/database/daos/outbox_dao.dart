@@ -1,18 +1,84 @@
 import 'package:core_storage/database/app_database.dart';
 import 'package:core_storage/database/tables/outbox_items.dart';
+import 'package:core_storage/database/tables/outbox_purposes_off.dart';
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
 
 part 'outbox_dao.g.dart';
 
-@DriftAccessor(tables: [OutboxItems])
+@DriftAccessor(tables: [OutboxItems, OutboxPurposesOff])
 @singleton
 class OutboxDao extends DatabaseAccessor<LocalDatabase> with _$OutboxDaoMixin {
   OutboxDao(super.db);
 
-  /// Adds a request to the outbox.
-  Future<int> insertItem(OutboxItemsCompanion item) =>
-      into(outboxItems).insert(item);
+  /// Adds a request to the outbox. Throws an [OutboxPurposeOffException], and
+  /// adds nothing, when its purpose is turned off.
+  Future<int> insertItem(OutboxItemsCompanion item) {
+    final purpose = item.purpose.present ? item.purpose.value : null;
+    if (purpose == null) return into(outboxItems).insert(item);
+    return transaction(() async {
+      // Written before the check, to hold the write lock: another connection
+      // cannot turn the purpose off in between.
+      final id = await into(outboxItems).insert(item);
+      final account = item.accountId.present ? item.accountId.value : null;
+      if (await isPurposeOff(purpose, account: account)) throw OutboxPurposeOffException(purpose);
+      return id;
+    });
+  }
+
+  /// Whether [account] turned [purpose] off. Without an account it is not
+  /// known who asks, so it is off as soon as anyone on this device did it.
+  Future<bool> isPurposeOff(String purpose, {String? account}) async {
+    final off = await (select(outboxPurposesOff)
+          ..where((t) => t.purpose.equals(purpose) & _offFor(t, account))
+          ..limit(1))
+        .getSingleOrNull();
+    return off != null;
+  }
+
+  static Expression<bool> _offFor($OutboxPurposesOffTable t, String? account) =>
+      account == null ? const Constant(true) : t.accountId.equals(account);
+
+  /// Turns [purpose] off for [account] and deletes its rows, all at once.
+  /// Returns how many rows were deleted.
+  ///
+  /// Every status goes: a `syncing` row, so that the worker sending it cannot
+  /// put it back when the request fails, and a `dead_letter` one, which could
+  /// be resubmitted. Later rows of the same groups are `cancelled`.
+  Future<int> turnOffPurpose(String purpose, {String? account}) => transaction(() async {
+        await into(outboxPurposesOff).insertOnConflictUpdate(
+          OutboxPurposesOffCompanion.insert(accountId: account ?? '', purpose: purpose),
+        );
+        final removed = await (delete(outboxItems)
+              ..where((t) => t.purpose.equals(purpose) & _ofAccount(t, account)))
+            .goAndReturn();
+        for (final row in removed) {
+          final group = row.groupKey;
+          if (group == null || !_openStatuses.contains(row.status)) continue;
+          await cancelGroupAfter(
+            afterId: row.id,
+            groupKey: group,
+            account: account,
+            reason: 'Cancelled: "$purpose", which an earlier request of group $group was for, was turned off',
+          );
+        }
+        return removed.length;
+      });
+
+  /// Accepts requests of [purpose] for [account] again.
+  Future<void> turnOnPurpose(String purpose, {String? account}) =>
+      (delete(outboxPurposesOff)..where((t) => t.purpose.equals(purpose) & _offFor(t, account))).go();
+
+  /// Whether row [id] still exists and [owner] still has it claimed.
+  Future<bool> holdsClaim(int id, String owner) async => await _claim(id, owner).getSingleOrNull() != null;
+
+  /// Emits when [owner] no longer holds row [id]. Only changes made
+  /// through this database object are noticed, not those of another isolate.
+  Stream<void> claimLost(int id, String owner) =>
+      _claim(id, owner).watchSingleOrNull().where((row) => row == null);
+
+  SimpleSelectStatement<$OutboxItemsTable, OutboxItem> _claim(int id, String owner) =>
+      select(outboxItems)..where((t) => t.id.equals(id) & t.lockedBy.equals(owner));
 
   /// Statuses a worker may still act on. `rejected` and `dead_letter` are
   /// final and wait for the user (see OutboxMonitor).
@@ -152,16 +218,20 @@ class OutboxDao extends DatabaseAccessor<LocalDatabase> with _$OutboxDaoMixin {
   ///
   /// Rows are claimed strictly oldest first, so no later row of the group can
   /// be `syncing` while [afterId] is still being handled.
+  ///
+  /// With [account], another account's rows under the same key are left alone.
   Future<int> cancelGroupAfter({
     required int afterId,
     required String groupKey,
     required String reason,
+    String? account,
   }) {
     return (update(outboxItems)
           ..where(
             (t) =>
                 t.groupKey.equals(groupKey) &
                 t.id.isBiggerThanValue(afterId) &
+                _ofAccount(t, account) &
                 t.status.isIn(const ['pending', 'failed']),
           ))
         .write(
@@ -266,4 +336,14 @@ class OutboxDao extends DatabaseAccessor<LocalDatabase> with _$OutboxDaoMixin {
           ..where((t) => t.status.equals(status) & _ofAccount(t, account)))
         .get();
   }
+}
+
+/// A request was not queued or sent, because the user turned its purpose off.
+class OutboxPurposeOffException implements Exception {
+  const OutboxPurposeOffException(this.purpose);
+
+  final String purpose;
+
+  @override
+  String toString() => 'OutboxPurposeOffException: "$purpose" is turned off';
 }

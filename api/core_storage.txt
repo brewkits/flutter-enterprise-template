@@ -10,6 +10,7 @@ database/daos/api_cache_dao.dart: class ApiCacheDao
 database/daos/api_cache_dao.dart: function isCacheEntryExpired
 database/daos/api_cache_dao.dart: library
 database/daos/outbox_dao.dart: class OutboxDao
+database/daos/outbox_dao.dart: class OutboxPurposeOffException
 database/daos/outbox_dao.dart: library
 database/database_key_provider.dart: class DatabaseKeyProvider
 database/database_key_provider.dart: library
@@ -19,6 +20,8 @@ database/tables/isolate_leases.dart: class IsolateLeases
 database/tables/isolate_leases.dart: library
 database/tables/outbox_items.dart: class OutboxItems
 database/tables/outbox_items.dart: library
+database/tables/outbox_purposes_off.dart: class OutboxPurposesOff
+database/tables/outbox_purposes_off.dart: library
 database/tables/users.dart: class Users
 database/tables/users.dart: library
 di/di.dart: function initMicroPackage

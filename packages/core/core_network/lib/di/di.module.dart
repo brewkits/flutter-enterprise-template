@@ -17,6 +17,7 @@ import 'package:core_network/ota/module_registry_service.dart' as _i500;
 import 'package:core_network/outbox_account.dart' as _i134;
 import 'package:core_network/outbox_monitor.dart' as _i879;
 import 'package:core_network/outbox_notice.dart' as _i891;
+import 'package:core_network/outbox_purposes.dart' as _i135;
 import 'package:core_network/outbox_sync_worker.dart' as _i950;
 import 'package:core_network/pin_updater_service.dart' as _i40;
 import 'package:core_network/pinning_store.dart' as _i989;
@@ -38,6 +39,10 @@ class CoreNetworkPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i895.Connectivity>(() => connectivityModule.connectivity);
     gh.lazySingleton<_i989.PinningStore>(() => _i989.PinningStore());
     gh.lazySingleton<_i879.OutboxMonitor>(() => _i879.OutboxMonitor(
+          gh<_i437.LocalDatabase>(),
+          account: gh<_i134.OutboxAccount>(),
+        ));
+    gh.lazySingleton<_i135.OutboxPurposes>(() => _i135.OutboxPurposes(
           gh<_i437.LocalDatabase>(),
           account: gh<_i134.OutboxAccount>(),
         ));

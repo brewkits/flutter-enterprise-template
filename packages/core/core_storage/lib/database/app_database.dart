@@ -6,6 +6,7 @@ import 'package:core_storage/database/database_key_provider.dart';
 import 'package:core_storage/database/tables/api_cache_entries.dart';
 import 'package:core_storage/database/tables/isolate_leases.dart';
 import 'package:core_storage/database/tables/outbox_items.dart';
+import 'package:core_storage/database/tables/outbox_purposes_off.dart';
 import 'package:core_storage/database/tables/users.dart';
 import 'package:core_utils/log_util.dart';
 import 'package:drift/drift.dart';
@@ -19,7 +20,7 @@ import 'package:sqlite3/sqlite3.dart' as sqlite3;
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Users, OutboxItems, ApiCacheEntries, IsolateLeases],
+  tables: [Users, OutboxItems, ApiCacheEntries, IsolateLeases, OutboxPurposesOff],
   daos: [OutboxDao, ApiCacheDao],
 )
 @singleton
@@ -42,7 +43,7 @@ class LocalDatabase extends _$LocalDatabase {
   Future<void> close() => super.close();
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   /// Clears all tables in the database (account deletion, security breach).
   Future<void> clearAllTables() => transaction(() async {
@@ -51,14 +52,16 @@ class LocalDatabase extends _$LocalDatabase {
         }
       });
 
-  /// Clears everything a session left, except the outbox (used on logout).
+  /// Clears everything a session left, except the outbox and the purposes
+  /// turned off (used on logout).
   ///
   /// Queued writes carry the account that made them (`account_id`) and are
   /// only sent for that account, so they can wait for it to sign in again:
   /// a user who logs out with writes not yet synced no longer loses them.
+  /// What a user turned off stays off when they sign in again.
   Future<void> clearSessionData() => transaction(() async {
         for (final table in allTables) {
-          if (table.actualTableName == outboxItems.actualTableName) continue;
+          if (table == outboxItems || table == outboxPurposesOff) continue;
           await delete(table).go();
         }
       });
@@ -114,7 +117,12 @@ class LocalDatabase extends _$LocalDatabase {
       Log.d('Database Migration: Executing V8 to V9 steps');
       await m.createTable(isolateLeases);
     },
-    // Add from9To10, etc. as the schemaVersion increases, and the step to
+    from9To10: (m, schema) async {
+      Log.d('Database Migration: Executing V9 to V10 steps');
+      await m.addColumn(outboxItems, outboxItems.purpose);
+      await m.createTable(outboxPurposesOff);
+    },
+    // Add from10To11, etc. as the schemaVersion increases, and the step to
     // schemaAdditions in test/storage/database/support/old_database.dart.
   );
 
@@ -146,6 +154,7 @@ class LocalDatabase extends _$LocalDatabase {
     required Future<void> Function(Migrator m, LocalDatabase schema) from6To7,
     required Future<void> Function(Migrator m, LocalDatabase schema) from7To8,
     required Future<void> Function(Migrator m, LocalDatabase schema) from8To9,
+    required Future<void> Function(Migrator m, LocalDatabase schema) from9To10,
   }) {
     return (m, from, to) async {
       if (from < 2) {
@@ -171,6 +180,9 @@ class LocalDatabase extends _$LocalDatabase {
       }
       if (from < 9) {
         await from8To9(m, this);
+      }
+      if (from < 10) {
+        await from9To10(m, this);
       }
     };
   }

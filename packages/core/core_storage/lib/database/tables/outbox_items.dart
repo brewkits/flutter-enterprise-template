@@ -84,4 +84,10 @@ class OutboxItems extends Table {
   /// waits until its own account signs in again. Null for rows queued before
   /// schema 8, which are sent by the next session as before.
   TextColumn get accountId => text().nullable()();
+
+  /// Optional purpose (request extra `outbox_purpose`), e.g.
+  /// `habit-tracking`. When the user turns the purpose off
+  /// (`OutboxPurposes.turnOff`), its rows are deleted and no new ones are
+  /// accepted.
+  TextColumn get purpose => text().nullable()();
 }

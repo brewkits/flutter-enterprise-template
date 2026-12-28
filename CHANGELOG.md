@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### Added
+- `OutboxPurposes`: a user can turn off everything sent for one purpose, such
+  as a habit tracker. Its queued writes are deleted, one being sent is
+  cancelled, and none is sent, retried or queued any more (ADR-025).
+
+### Fixed
+- When a queued write is refused, rows of another account that use the same
+  dependency group key are no longer cancelled with it.
+
+### Changed
+- The local database is at schema 10. Existing databases upgrade by themselves.
+
 ## [1.0.0] - 2026-12-27
 
 The first public release.

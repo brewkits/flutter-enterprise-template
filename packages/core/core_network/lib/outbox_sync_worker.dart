@@ -5,6 +5,8 @@ import 'dart:math';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:core_global_states/token_cache.dart';
+import 'package:core_network/interceptor/offline_write_interceptor.dart';
+import 'package:core_network/interceptor/outbox_purpose_guard.dart';
 import 'package:core_network/interceptor/retry_interceptor.dart';
 import 'package:core_network/interceptor/session_guard.dart';
 import 'package:core_network/outbox_account.dart';
@@ -203,10 +205,21 @@ class OutboxSyncWorker {
       return true;
     }
 
+    // Its purpose can be turned off while it is being sent: the row is gone
+    // then, and the request is stopped. It ends like any failed one below,
+    // except that there is no row left to retry.
+    final purpose = item.purpose;
+    final stop = purpose == null ? null : CancelToken();
+    final removed = stop == null
+        ? null
+        : _outboxDao
+              .claimLost(item.id, _owner)
+              .listen((_) => stop.cancel(), onError: (Object _) {});
     try {
       await _restClient.getDio().request<dynamic>(
         item.path,
         data: request.data,
+        cancelToken: stop,
         queryParameters: request.queryParameters,
         options: Options(
           method: item.method,
@@ -215,6 +228,8 @@ class OutboxSyncWorker {
             'x-trace-id': item.traceId,
             SessionGuard.epochExtra: ?epoch,
             SessionGuard.accountExtra: ?account,
+            OfflineWriteInterceptor.purposeExtra: ?purpose,
+            if (purpose != null) OutboxPurposeGuard.claimExtra: (id: item.id, owner: _owner),
             'isIdempotent': true, // Allow RetryInterceptor to safely retry POST/PATCH outbox items
             // Propagate the stable idempotency key from the outbox record so
             // IdempotencyInterceptor reuses it across retries instead of
@@ -279,6 +294,8 @@ class OutboxSyncWorker {
       // Counted and backed off like any transient failure, so an error that
       // keeps happening ends in dead_letter instead of looping forever.
       return _retryLater(item, 'Unexpected error: ${e.runtimeType}');
+    } finally {
+      await removed?.cancel();
     }
   }
 
@@ -325,13 +342,15 @@ class OutboxSyncWorker {
     if (notBefore != null && notBefore > wait) wait = notBefore;
     final nextRetryAt = DateTime.now().add(wait);
 
-    await _release(
+    final released = await _release(
       item,
       'failed',
       retryCount: nextRetryCount,
       nextRetry: nextRetryAt,
       lastError: reason,
     );
+    // Removed, or taken over by another worker: it does not hold up the rest.
+    if (!released) return true;
     _wakeUpAt(wait);
     Log.w(
       'OutboxSyncWorker: Transient failure for item ${item.id}. '
@@ -374,6 +393,7 @@ class OutboxSyncWorker {
     final cancelled = await _outboxDao.cancelGroupAfter(
       afterId: item.id,
       groupKey: group,
+      account: item.accountId,
       reason: 'Cancelled: an earlier request of group $group was $status ($reason)',
     );
     if (cancelled > 0) {
@@ -382,7 +402,8 @@ class OutboxSyncWorker {
     }
   }
 
-  Future<void> _release(
+  /// Whether this worker still held the row.
+  Future<bool> _release(
     OutboxItem item,
     String status, {
     int? retryCount,
@@ -401,6 +422,7 @@ class OutboxSyncWorker {
       Log.w('OutboxSyncWorker: claim on item ${item.id} was lost; '
           'leaving it to the worker that holds it now');
     }
+    return released;
   }
 
   /// 4xx codes that mean "not now" rather than "no":

@@ -45,3 +45,4 @@ requests and other docs stay valid; refer to a record by its file name.
 | [ADR-022](022-flutter-base-core-is-split.md) | `flutter_base_core` split into utils, storage and network |
 | [ADR-023](023-social-login-and-purchases.md) | Social login and subscriptions as optional packages; the backend decides |
 | [ADR-024](024-an-app-owns-its-home-and-sign-in.md) | An app owns its home and sign-in; guests; storage keys and error codes of its own |
+| [ADR-025](025-turning-a-purpose-off.md) | Turning a purpose off empties its part of the outbox |

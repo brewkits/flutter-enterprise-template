@@ -21,6 +21,7 @@ const schemaAdditions = <int, List<String>>{
   7: ['ALTER TABLE outbox_items DROP COLUMN notice'],
   8: ['ALTER TABLE outbox_items DROP COLUMN account_id'],
   9: ['DROP TABLE isolate_leases'],
+  10: ['ALTER TABLE outbox_items DROP COLUMN purpose', 'DROP TABLE outbox_purposes_off'],
 };
 
 Future<int> userVersion(LocalDatabase db) async =>
