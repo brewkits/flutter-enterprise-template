@@ -1,0 +1,22 @@
+name: flutter_base_sentry
+description: "Sentry integration for flutter_base: uncaught errors, logs with breadcrumbs and navigation."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  core_domain: any
+  flutter_base_core: any
+  flutter_base_runtime: any
+  sentry_flutter: ^9.30.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0

@@ -1,0 +1,39 @@
+core_bloc_base.dart: class BaseBloc
+core_bloc_base.dart: class BaseCubit
+core_bloc_base.dart: class BaseEffect
+core_bloc_base.dart: class DataState
+core_bloc_base.dart: class Disposable
+core_bloc_base.dart: class NavigationEffect
+core_bloc_base.dart: class PopEffect
+core_bloc_base.dart: class SessionExpiredEffect
+core_bloc_base.dart: class ShowDialogEffect
+core_bloc_base.dart: class ShowToastEffect
+core_bloc_base.dart: library
+core_bloc_base.dart: mixin AutoDisposeMixin
+core_bloc_base.dart: mixin CubitAutoDisposeMixin
+core_bloc_base.dart: mixin EffectRelay
+core_bloc_base.dart: mixin RequestDataAndHandleErrorExtension
+mixins/auto_dispose_mixin.dart: library
+mixins/auto_dispose_mixin.dart: mixin AutoDisposeMixin
+mixins/cubit_auto_dispose_mixin.dart: library
+mixins/cubit_auto_dispose_mixin.dart: mixin CubitAutoDisposeMixin
+mixins/disposable.dart: class Disposable
+mixins/disposable.dart: library
+presentation/app_failure_ext.dart: extension AppFailureExt
+presentation/app_failure_ext.dart: library
+presentation/base_bloc.dart: class BaseBloc
+presentation/base_bloc.dart: library
+presentation/base_cubit.dart: class BaseCubit
+presentation/base_cubit.dart: library
+presentation/base_state.dart: class DataState
+presentation/base_state.dart: library
+presentation/bloc_relay.dart: class BaseEffect
+presentation/bloc_relay.dart: class NavigationEffect
+presentation/bloc_relay.dart: class PopEffect
+presentation/bloc_relay.dart: class SessionExpiredEffect
+presentation/bloc_relay.dart: class ShowDialogEffect
+presentation/bloc_relay.dart: class ShowToastEffect
+presentation/bloc_relay.dart: library
+presentation/bloc_relay.dart: mixin EffectRelay
+presentation/handle_error_ext.dart: library
+presentation/handle_error_ext.dart: mixin RequestDataAndHandleErrorExtension

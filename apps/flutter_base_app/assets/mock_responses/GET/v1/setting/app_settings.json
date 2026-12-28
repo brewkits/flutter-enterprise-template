@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "key": "cloud_front_url",
+      "value": "https://cdn.example.com"
+    },
+    {
+      "key": "number_file_attach",
+      "value": "5"
+    },
+    {
+      "key": "total_file_length_attach",
+      "value": "10.0"
+    }
+  ],
+  "status": {
+    "code": "0",
+    "message": "Success"
+  }
+}

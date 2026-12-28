@@ -1,0 +1,454 @@
+openapi: 3.0.3
+info:
+  title: Flutter Base mock backend
+  version: 1.0.0
+  description: >
+    Fake wallet backend for the flutter_base resilience tests. Moves no real money. Every
+    response uses the envelope {"data": ..., "error": {"code","message"} | null}.
+    Mutating requests must carry X-Idempotency-Key; every /v1 request except
+    /v1/health carries X-Api-Key, X-Timestamp, X-Device-ID and X-Signature
+    (see README.md for the signing algorithm). With a session signing key the
+    request also carries X-Signature-Version: 2, X-Key-Id and X-Nonce
+    (doc/architecture/hmac_session_keys.md).
+servers:
+  - url: http://127.0.0.1:8787
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Envelope:
+      type: object
+      required: [data, error]
+      properties:
+        data: {}
+        error:
+          nullable: true
+          type: object
+          properties:
+            code: {type: string, example: wall.001}
+            message: {type: string}
+    Account:
+      type: object
+      required: [id, owner_id, currency, balance_minor, frozen]
+      properties:
+        id: {type: string}
+        owner_id: {type: integer}
+        currency: {type: string, enum: [USD, JPY, VND]}
+        balance_minor: {type: integer, description: "Minor units (cents; JPY/VND have none)"}
+        frozen: {type: boolean}
+    Transfer:
+      type: object
+      required: [id, from_account_id, to_account_id, amount_minor, currency, status, created_at]
+      properties:
+        id: {type: string}
+        from_account_id: {type: string}
+        to_account_id: {type: string}
+        amount_minor: {type: integer}
+        currency: {type: string}
+        memo: {type: string}
+        status: {type: string, enum: [settled]}
+        created_at: {type: string, format: date-time}
+    TransferRequest:
+      type: object
+      required: [from_account_id, to_account_id, amount_minor]
+      properties:
+        from_account_id: {type: string}
+        to_account_id: {type: string}
+        amount_minor: {type: integer, minimum: 1}
+        currency: {type: string}
+        memo: {type: string, maxLength: 140}
+    MenuItem:
+      type: object
+      required: [id, name, price_minor, currency, stock, version]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        price_minor: {type: integer}
+        currency: {type: string, enum: [VND]}
+        stock: {type: integer, minimum: 0}
+        version: {type: integer, description: Bumped on every stock change}
+    OrderRequest:
+      type: object
+      required: [order_id, stall_id, lines]
+      properties:
+        order_id: {type: string, description: Created on the device (UUID)}
+        stall_id: {type: string}
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            required: [item_id, qty]
+            properties:
+              item_id: {type: string}
+              qty: {type: integer, minimum: 1, maximum: 99}
+              seen_version: {type: integer, description: Informational; stock is decided by the server}
+    Order:
+      type: object
+      required: [id, stall_id, lines, total_minor, currency, status, paid, created_at]
+      properties:
+        id: {type: string}
+        stall_id: {type: string}
+        lines: {type: array, items: {type: object}}
+        total_minor: {type: integer}
+        currency: {type: string}
+        status: {type: string, enum: [accepted, preparing, ready, collected]}
+        paid: {type: boolean}
+        payment_txn_id: {type: string, nullable: true}
+        created_at: {type: string, format: date-time}
+    PayRequest:
+      type: object
+      required: [payer_account_id, pay_token]
+      properties:
+        payer_account_id: {type: string}
+        pay_token: {type: string, description: "Fake token a customer's wallet QR would carry"}
+    Card:
+      type: object
+      required: [id, account_id, masked, frozen]
+      properties:
+        id: {type: string}
+        account_id: {type: string}
+        masked: {type: string, example: "**** **** **** 4242"}
+        frozen: {type: boolean}
+paths:
+  /v1/health:
+    get:
+      summary: Liveness (unsigned, unauthenticated)
+      responses: {"200": {description: OK}}
+  /v1/auth/login:
+    post:
+      summary: Password login
+      responses:
+        "200": {description: "{id, access_token, refresh_token, user_type, signing_key_id, signing_key, signing_key_expires_at}"}
+        "401": {description: Invalid credentials (auth.001)}
+  /v1/auth/token/refresh:
+    post:
+      summary: >-
+        Rotate tokens. A used refresh token revokes its whole family.
+        Recommended exception: accept it again for about a minute while the
+        token it was exchanged for has never been used, and retire that one.
+        Otherwise an app killed before it stored the answer is signed out.
+        (The mock does this with refreshReuseGrace.)
+      responses:
+        "200": {description: "{access_token, refresh_token, signing_key_id, signing_key, signing_key_expires_at} (a new signing key every time)"}
+        "401": {description: Invalid or reused refresh token}
+  /v1/auth/logout:
+    post:
+      summary: >-
+        End the session of a refresh token. Its whole family is revoked: the
+        family's refresh tokens, access tokens and signing keys stop working.
+        Answers 200 for an unknown token too, so it reveals nothing.
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [refresh_token], properties: {refresh_token: {type: string}}}}}
+      responses:
+        "200": {description: "{status: logged_out}"}
+        "400": {description: refresh_token missing}
+  /v1/auth/social/login:
+    post:
+      summary: >-
+        Sign in with an identity token from Google or Apple. The first time
+        makes the account. See doc/architecture/social_login.md for what the
+        backend must check.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, id_token, nonce]
+              properties:
+                provider: {type: string, enum: [google, apple]}
+                id_token: {type: string}
+                nonce: {type: string, description: "The raw value; its SHA-256 (hex) is the token's nonce claim"}
+                authorization_code: {type: string, description: "Apple only: needed to end the sign-in at Apple on account deletion"}
+                full_name: {type: string, description: "Apple only, the first time. A display name, not proof of anything"}
+      responses:
+        "200": {description: "Same as POST /v1/auth/login"}
+        "400": {description: A field is missing or the provider is unknown}
+        "401": {description: The token could not be confirmed (auth.008)}
+        "409": {description: "The email has an account that cannot be joined safely (auth.009)"}
+  /v1/auth/register:
+    post:
+      summary: Make an account with a password and sign in (examples/shop_app)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [name, email, password], properties: {name: {type: string}, email: {type: string}, password: {type: string}}}}}
+      responses:
+        "201": {description: "Same as POST /v1/auth/login"}
+        "409": {description: The email has an account (auth.010)}
+  /v1/auth/code/request:
+    post:
+      summary: "Send a one-time code by email (examples/news_app). The mock sends none: the code is 123456"
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [email], properties: {email: {type: string}}}}}
+      responses:
+        "202": {description: "Always, so it does not tell who has an account"}
+  /v1/auth/code/login:
+    post:
+      summary: Sign in with the emailed code. The first time makes the account. Rate-limit it.
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [email, otp], properties: {email: {type: string}, otp: {type: string}}}}}
+      responses:
+        "200": {description: "Same as POST /v1/auth/login"}
+        "401": {description: Wrong or used code (auth.006)}
+  /v1/auth/biometric/enroll:
+    post:
+      security: [{bearer: []}]
+      summary: >-
+        Turn biometric login on for this device. The token is random, sent
+        once, and kept on the server only as a hash. It stops working on
+        revoke, account deletion, password reset, "sign out everywhere", or
+        at expires_at.
+      responses:
+        "200": {description: "{enrollment_id, biometric_token, expires_at}"}
+        "401": {description: Not signed in}
+  /v1/auth/biometric/login:
+    post:
+      summary: >-
+        Start a new session with a biometric token. Every refusal has the
+        same answer. Rate-limit it like the password login.
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [biometric_token], properties: {biometric_token: {type: string}}}}}
+      responses:
+        "200": {description: "Same as POST /v1/auth/login"}
+        "400": {description: biometric_token missing}
+        "401": {description: Unknown, revoked or expired token (auth.007)}
+  /v1/auth/biometric/revoke:
+    post:
+      summary: >-
+        Turn one device's biometric login off. Needs no session: the id can
+        do nothing else. Answers 200 for an unknown id too.
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [enrollment_id], properties: {enrollment_id: {type: string}}}}}
+      responses:
+        "200": {description: "{status: revoked}"}
+        "400": {description: enrollment_id missing}
+  /v1/users/{id}:
+    get:
+      security: [{bearer: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses: {"200": {description: Profile}, "404": {description: Unknown user}}
+  /v1/subscription:
+    get:
+      security: [{bearer: []}]
+      summary: What the signed-in user has paid for
+      responses:
+        "200": {description: "{account_token, active, product_id, store, expires_at, will_renew}"}
+  /v1/subscription/purchases:
+    post:
+      security: [{bearer: []}]
+      summary: >-
+        Check a purchase with the store and grant it. The same purchase again
+        changes nothing. See doc/architecture/subscriptions.md.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [store, product_id, purchase_token]
+              properties:
+                store: {type: string, enum: [app_store, google_play]}
+                product_id: {type: string}
+                purchase_token: {type: string, description: "The JWS transaction (App Store) or the purchase token (Google Play)"}
+      responses:
+        "200": {description: "Same as GET /v1/subscription"}
+        "409": {description: "Not paid yet (purc.003), or bought for another account (purc.004)"}
+        "422": {description: The store does not know the purchase (purc.001)}
+  /v1/wallet/accounts:
+    get:
+      security: [{bearer: []}]
+      responses: {"200": {description: "Array of Account"}}
+  /v1/wallet/accounts/{id}/transactions:
+    get:
+      security: [{bearer: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, default: 20, maximum: 100}}
+        - {name: cursor, in: query, schema: {type: string}}
+      responses: {"200": {description: "{items: [Transfer], next_cursor}"}}
+  /v1/transfers:
+    post:
+      security: [{bearer: []}]
+      summary: Create a transfer (exactly-once via X-Idempotency-Key)
+      parameters:
+        - {name: X-Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TransferRequest'}}}
+      responses:
+        "201": {description: Committed (or replayed; Idempotent-Replayed header)}
+        "409": {description: Same key still in flight (Retry-After)}
+        "422": {description: Business rejection or key reuse with a different body}
+  /v1/transfers/{id}:
+    get:
+      security: [{bearer: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Transfer}, "404": {description: Unknown}}
+  /v1/cards:
+    get:
+      security: [{bearer: []}]
+      responses: {"200": {description: "Array of Card"}}
+  /v1/account:
+    delete:
+      security: [{bearer: []}]
+      summary: Deletes the signed-in user's account; its tokens stop working at once
+      description: See doc/architecture/account_deletion.md
+      responses:
+        "200": {description: "{status: deleted}"}
+        "401": {description: Not signed in}
+  /v1/cards/{id}/freeze:
+    post:
+      security: [{bearer: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Card}}
+  /v1/cards/{id}/unfreeze:
+    post:
+      security: [{bearer: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Card}}
+  /v1/home:
+    get:
+      security: [{bearer: []}]
+      summary: The home screen's greeting
+      responses: {"200": {description: "{greeting, unread_notifications_count}"}}
+  /v1/setting/app_settings:
+    get:
+      security: [{bearer: []}]
+      summary: App settings as a key/value list
+      responses: {"200": {description: "[{key, value}]"}}
+  /v1/promotions:
+    get:
+      security: [{bearer: []}]
+      summary: SDUI layout plus the A/B experiment assignment
+      responses: {"200": {description: "{experiment:{key,variant}, layout}"}}
+  /v1/shop/catalog:
+    get:
+      security: [{bearer: []}]
+      summary: Pop-up shop menu with live stock
+      responses: {"200": {description: "{currency, merchant_account_id, items: [MenuItem]}"}}
+  /v1/shop/orders:
+    get:
+      security: [{bearer: []}]
+      summary: "The caller's orders, oldest first, and the id of the newest event they include (open the stream from it)"
+      parameters:
+        - {name: open, in: query, required: false, schema: {type: boolean}, description: "true leaves out collected orders"}
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders: {type: array, items: {$ref: '#/components/schemas/Order'}}
+                  last_event_id: {type: integer}
+    post:
+      security: [{bearer: []}]
+      summary: Place an order; stock is decided here (exactly-once via X-Idempotency-Key)
+      parameters:
+        - {name: X-Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/OrderRequest'}}}
+      responses:
+        "201": {description: Order accepted (or replayed)}
+        "409": {description: Same key still in flight (Retry-After)}
+        "422": {description: "shop.001 sold out (permanent, never retried), shop.005 duplicate order id, or key reuse"}
+  /v1/shop/orders/stream:
+    get:
+      security: [{bearer: []}]
+      summary: "Server-Sent Events of the caller's orders (order.created, order.paid, order.status, stock.changed, reset)"
+      parameters:
+        - {name: Last-Event-ID, in: header, required: false, schema: {type: integer}}
+        - {name: last_event_id, in: query, required: false, schema: {type: integer}}
+      responses: {"200": {description: "text/event-stream; replays events after Last-Event-ID first"}}
+  /v1/shop/orders/{id}:
+    get:
+      security: [{bearer: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Order}, "404": {description: Unknown order}}
+  /v1/shop/orders/{id}/pay:
+    post:
+      security: [{bearer: []}]
+      summary: Charge the payer's wallet for the order (exactly-once; a paid order is never charged again)
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: X-Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/PayRequest'}}}
+      responses:
+        "201": {description: Order paid (or replayed)}
+        "422": {description: "shop.002 not payable, shop.003 already paid, shop.004 bad token, wall.* ledger errors"}
+  /v1/shop/shifts/{id}:
+    get:
+      security: [{bearer: []}]
+      summary: The report of a closed shift (404 until it is closed)
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Shift report}, "404": {description: Not closed}}
+  /v1/shop/shifts/{id}/close:
+    post:
+      security: [{bearer: []}]
+      summary: "Close a shift: the server counts what its orders became (accepted, paid, money taken, missing)"
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: X-Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stall_id, order_ids]
+              properties:
+                stall_id: {type: string}
+                order_ids: {type: array, items: {type: string}}
+      responses:
+        "200": {description: "Shift report: orders_accepted, orders_paid, paid_total_minor, currency, missing_order_ids, closed_at; the same report when closed again"}
+  /v1/shop/orders/{id}/status:
+    post:
+      security: [{bearer: []}]
+      summary: "Kitchen moves an order forward: accepted -> preparing -> ready -> collected. Repeating the current status is a no-op."
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Order}, "422": {description: shop.006 bad transition}}
+  /v1/store/products:
+    get:
+      summary: The products of examples/shop_app, for anyone
+      responses: {"200": {description: "{products: [{id, name, price_minor, currency, stock}]}"}}
+  /v1/store/orders:
+    post:
+      security: [{bearer: []}]
+      summary: Order products (idempotent, all or none)
+      parameters:
+        - {name: X-Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lines]
+              properties:
+                lines: {type: array, items: {type: object, required: [product_id, quantity], properties: {product_id: {type: string}, quantity: {type: integer}}}}
+      responses:
+        "201": {description: "{id, total_minor, currency}"}
+        "422": {description: "store.001 sold out"}
+  /v1/news:
+    get:
+      summary: The headlines of examples/news_app, for anyone
+      responses: {"200": {description: "{articles: [{id, title, premium}]}"}}
+  /v1/news/{id}:
+    get:
+      summary: An article. A premium one needs the token of a subscriber
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: Article}, "403": {description: For subscribers (news.001)}, "404": {description: Unknown article}}

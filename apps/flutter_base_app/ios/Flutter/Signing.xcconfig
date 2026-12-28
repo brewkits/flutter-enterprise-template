@@ -1,0 +1,11 @@
+// How the app is signed. The Xcode project sets none of this itself: a value
+// there would win over the ones below.
+//
+// On a developer's Mac Xcode makes the profile. Choose the team by putting
+//   DEVELOPMENT_TEAM = <your ten-character Team ID>
+// in LocalSigning.xcconfig next to this file (not committed).
+//
+// In CI tools/setup_ios_signing.sh writes LocalSigning.xcconfig from the
+// certificate and profile it installs.
+CODE_SIGN_STYLE = Automatic
+#include? "LocalSigning.xcconfig"

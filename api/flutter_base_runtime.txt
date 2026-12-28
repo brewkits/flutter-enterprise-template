@@ -1,0 +1,81 @@
+app/my_app.dart: class MyApp
+app/my_app.dart: library
+app_extensions.dart: class ApiCode
+app_extensions.dart: class AppExtensions
+app_extensions.dart: class FlutterBaseIntegration
+app_extensions.dart: class HomeShortcut
+app_extensions.dart: class Language
+app_extensions.dart: class StorageKey
+app_extensions.dart: enum ConsentMode
+app_extensions.dart: enum ConsentPurpose
+app_extensions.dart: library
+app_extensions.dart: variable appExtensions
+bootstrap/app_bootstrap.dart: class AppBootstrap
+bootstrap/app_bootstrap.dart: function runFlutterBaseBackgroundSync
+bootstrap/app_bootstrap.dart: library
+bootstrap/background_outbox_sync.dart: function runHeadlessOutboxSync
+bootstrap/background_outbox_sync.dart: library
+bootstrap/startup_permissions.dart: class StartupPermissionPrompter
+bootstrap/startup_permissions.dart: function requestStartupPermissionsAfterFrame
+bootstrap/startup_permissions.dart: function shouldAskForTracking
+bootstrap/startup_permissions.dart: function waitUntilAppResumed
+bootstrap/startup_permissions.dart: library
+bootstrap/startup_permissions.dart: variable startupPermissions
+di/di.dart: function setupDI
+di/di.dart: function setupHeadlessDI
+di/di.dart: library
+error_screens/error_screens.dart: class BootstrapErrorApp
+error_screens/error_screens.dart: class CrashFeedbackScreen
+error_screens/error_screens.dart: class EnvErrorApp
+error_screens/error_screens.dart: class SslPinningErrorApp
+error_screens/error_screens.dart: enum FallbackStrings
+error_screens/error_screens.dart: library
+integration.dart: class FlutterBaseIntegration
+integration.dart: function applyConsentToIntegrations
+integration.dart: function consentGatedTree
+integration.dart: function forEachIntegration
+integration.dart: function initializeIntegrations
+integration.dart: function integrationMayReport
+integration.dart: function reportFlutterErrorToIntegrations
+integration.dart: function reportToIntegrations
+integration.dart: function resetConsentForTesting
+integration.dart: function sendUserFeedbackToIntegrations
+integration.dart: library
+integration.dart: variable activeIntegrations
+integration.dart: variable currentConsent
+l10n/app_localizations.dart: class AppShellLocalizations
+l10n/app_localizations.dart: function lookupAppShellLocalizations
+l10n/app_localizations.dart: library
+l10n/app_localizations_en.dart: class AppShellLocalizationsEn
+l10n/app_localizations_en.dart: library
+l10n/app_localizations_ja.dart: class AppShellLocalizationsJa
+l10n/app_localizations_ja.dart: library
+l10n/app_localizations_vi.dart: class AppShellLocalizationsVi
+l10n/app_localizations_vi.dart: library
+l10n/english_fallback.dart: class EnglishFallback
+l10n/english_fallback.dart: library
+privacy/consent_flow.dart: function askConsentIfNeeded
+privacy/consent_flow.dart: function startConsent
+privacy/consent_flow.dart: library
+privacy/consent_gated_analytics_service.dart: class ConsentGatedAnalyticsService
+privacy/consent_gated_analytics_service.dart: library
+privacy/consent_sheet.dart: class ConsentSheet
+privacy/consent_sheet.dart: function consentPurposeDetail
+privacy/consent_sheet.dart: function consentPurposeTitle
+privacy/consent_sheet.dart: library
+router/app_redirect.dart: class PendingLocation
+router/app_redirect.dart: function resolveAppRedirect
+router/app_redirect.dart: library
+router/app_redirect.dart: variable pendingLocation
+router/app_router.dart: class AppNavigationService
+router/app_router.dart: class AppRouteExtraCodec
+router/app_router.dart: class GoRouterRefreshStream
+router/app_router.dart: class Navigation
+router/app_router.dart: function buildAppRouter
+router/app_router.dart: function openLink
+router/app_router.dart: function openWithWayBack
+router/app_router.dart: function routePatterns
+router/app_router.dart: library
+run_flutter_base.dart: function checkFlavorMatchesBuild
+run_flutter_base.dart: function runFlutterBase
+run_flutter_base.dart: library

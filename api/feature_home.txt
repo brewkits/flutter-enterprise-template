@@ -1,0 +1,25 @@
+data/models/home_model.dart: class HomeModel
+data/models/home_model.dart: library
+data/remote/home_remote_data_source.dart: class HomeRemoteDataSource
+data/remote/home_remote_data_source.dart: class HomeRemoteDataSourceImpl
+data/remote/home_remote_data_source.dart: library
+data/repository/home_repository.dart: class HomeRepository
+data/repository/home_repository.dart: class HomeRepositoryImpl
+data/repository/home_repository.dart: library
+di/home_di.dart: function initMicroPackage
+di/home_di.dart: library
+domain/models/home_model.dart: class HomeModel
+domain/models/home_model.dart: library
+domain/repositories/home_repository.dart: class HomeRepository
+domain/repositories/home_repository.dart: library
+domain/use_cases/get_home_data_use_case.dart: class GetHomeDataUseCase
+domain/use_cases/get_home_data_use_case.dart: library
+presentation/home_cubit.dart: class HomeCubit
+presentation/home_cubit.dart: library
+presentation/home_page.dart: class HomePage
+presentation/home_page.dart: library
+presentation/home_shortcut.dart: class HomeShortcut
+presentation/home_shortcut.dart: class HomeShortcuts
+presentation/home_shortcut.dart: library
+router/home_routes.dart: library
+router/home_routes.dart: variable homeRoutes

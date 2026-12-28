@@ -1,0 +1,27 @@
+api_exception.dart: class ApiException
+api_exception.dart: library
+circuit_open_exception.dart: class CircuitOpenException
+circuit_open_exception.dart: library
+core_error.dart: class ApiException
+core_error.dart: class CircuitOpenException
+core_error.dart: class ErrorMessage
+core_error.dart: class NoConnectivityException
+core_error.dart: class QueuedOfflineException
+core_error.dart: class SslPinningException
+core_error.dart: class UnauthorizedException
+core_error.dart: enum ErrorUiType
+core_error.dart: function failureFrom
+core_error.dart: library
+error_message.dart: class ErrorMessage
+error_message.dart: enum ErrorUiType
+error_message.dart: library
+failure_mapper.dart: function failureFrom
+failure_mapper.dart: library
+no_connectivity_exception.dart: class NoConnectivityException
+no_connectivity_exception.dart: library
+queued_offline_exception.dart: class QueuedOfflineException
+queued_offline_exception.dart: library
+ssl_pinning_exception.dart: class SslPinningException
+ssl_pinning_exception.dart: library
+unauthorized_exception.dart: class UnauthorizedException
+unauthorized_exception.dart: library

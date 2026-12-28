@@ -1,0 +1,6 @@
+flutter_base_testing.dart: class FakeConnectivity
+flutter_base_testing.dart: class InMemoryLocalStorage
+flutter_base_testing.dart: class RecordingAnalyticsService
+flutter_base_testing.dart: class StubRestClient
+flutter_base_testing.dart: library
+flutter_base_testing.dart: typedef StubHandler

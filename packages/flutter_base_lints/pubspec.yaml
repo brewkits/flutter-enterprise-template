@@ -1,0 +1,19 @@
+name: flutter_base_lints
+description: >
+  Analyzer plugin with the flutter_base monorepo's architecture rules. Shows
+  cross-feature import violations in the IDE and in `flutter analyze`, before
+  CI runs `melos run check:architecture`.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+# analysis_server_plugin pins one exact analyzer version per release. Move both
+# together (see the analysis_server_plugin changelog) when the SDK moves.
+dependencies:
+  analysis_server_plugin: 0.3.10
+  analyzer: 10.2.0
+
+dev_dependencies:
+  test: ^1.26.0

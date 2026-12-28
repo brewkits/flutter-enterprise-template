@@ -1,0 +1,404 @@
+name: Flutter Monorepo CI (Enterprise Edition)
+
+on:
+  push:
+    branches: ['main', 'develop']
+  pull_request:
+    branches: ['main', 'develop']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ── Stage 1: Static Analysis ─────────────────────────────────────────────
+  analyze:
+    name: Analysis & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Required for melos selective scripts (diff)
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      - name: Install Melos
+        run: dart pub global activate melos 7.5.1
+
+      - name: Bootstrap & Build Runner
+        run: |
+          bash tools/setup_env.sh
+          melos run ci:setup
+
+      - name: Run Analyze
+        run: melos run analyze
+
+      - name: Check Architecture Boundaries
+        run: melos run check:architecture
+
+      - name: Check Unused Dependencies
+        run: melos run check:deps
+
+      - name: Check Public API (snapshot in api/)
+        run: melos run check:api
+
+      - name: Check Lean Base (no Firebase, Sentry or RASP without an integration)
+        run: melos run check:lean
+
+      - name: Check Licences of Dependencies
+        run: melos run check:licenses
+
+      - name: Check Feature Generator
+        run: melos run check:scaffold
+
+      - name: Check Environment Config
+        run: melos run check:env
+
+      - name: Check SSL Pinning Config (Main/Develop only)
+        if: github.event_name != 'pull_request'
+        run: melos run check:ssl
+
+  # ── Mock backend (pure Dart; the chaos suite depends on it) ───────────────
+  mock_server:
+    name: Mock Server Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Analyze & test
+        working-directory: tools/mock_server
+        run: |
+          dart pub get
+          dart analyze
+          dart test
+
+  dependency_audit:
+    name: Dependency Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install OSV-Scanner
+        run: |
+          curl -fsSL -o osv-scanner "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64"
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum --check
+          chmod +x osv-scanner
+
+      - name: Run OSV-Scanner
+        run: ./osv-scanner scan source --lockfile pubspec.lock
+
+  secret_scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # a secret in an earlier commit is as public as one in the last
+
+      - name: Install gitleaks
+        run: |
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+
+      # A tag can be moved to other code; a commit cannot.
+      - name: Actions are pinned to a commit
+        run: |
+          if grep -rnE 'uses: [^ ]+@' .github/workflows | grep -vE 'uses: [^ ]+@[0-9a-f]{40}( |$)'; then
+            echo "::error::Pin the actions above to a full commit SHA, with the version as a comment."
+            exit 1
+          fi
+
+      - name: Scan the history
+        run: ./gitleaks git --no-banner --redact --log-opts="HEAD" .
+
+  # ── Stage 2: Testing & Coverage ──────────────────────────────────────────
+  test:
+    name: Test & Coverage Gate
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      - name: Install Melos & Tools
+        run: |
+          dart pub global activate melos 7.5.1
+
+      - name: Run Tests (with coverage)
+        run: |
+          bash tools/setup_env.sh
+          # Always run the full coverage-producing suite (not the diff-based
+          # test:selective) so the coverage gate below has real data on both
+          # PRs and pushes — a bad PR must be blocked before merge, not only
+          # caught afterward.
+          melos run ci:setup
+          melos run ci:test
+
+      - name: Coverage floors
+        # Merges every package's lcov (paths made workspace-relative, generated
+        # code left out, files no test loads counted as 0%) and fails below
+        # 85% hand-written line coverage, more for sensitive folders. See tools/check_coverage.dart.
+        run: melos run check:coverage
+
+      - name: Upload Report to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          files: coverage_merged.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: Run Golden Tests
+        # GitHub Actions sets CI=true for every job by default, which is what
+        # flutter_base_ui/test/flutter_test_config.dart's CiGoldensConfig
+        # checks (Platform.environment['CI'] == 'true') to force deterministic
+        # rendering (Ahem font, no shadows) — no extra env setup needed here.
+        run: melos run test:goldens
+
+  # ── Stage 3: Integration Test (E2E) ──────────────────────────────────────
+  integration_test:
+    name: Integration Test (Android)
+    needs: analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      - name: Bootstrap Workspace
+        run: |
+          dart pub global activate melos 7.5.1
+          bash tools/setup_env.sh
+          melos run ci:setup
+
+      - name: Placeholder Firebase config
+        run: bash tools/setup_firebase_config.sh
+      # The hosted runner does not have room for a Gradle build otherwise. None of
+      # these are used here; Gradle installs the NDK version it needs itself.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk
+          sudo docker image prune --all --force >/dev/null
+          df -h /
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Integration Tests (Emulator)
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 29
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 6000M
+          disable-animations: true
+          script: melos run test:integration
+
+  # The demo on an iOS simulator: two accounts, a subscription, a sale that
+  # outlives the process. macOS minutes cost ten times as much, so not on
+  # pull requests.
+  integration_test_ios:
+    name: Integration Test (iOS)
+    needs: analyze
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Bootstrap Workspace, pointed at the mock server
+        run: |
+          dart pub global activate melos 7.5.1
+          sed 's#10\.0\.2\.2#127.0.0.1#' apps/flutter_base_app/environment/.env.mock > "$RUNNER_TEMP/env"
+          ENV_FILE="$RUNNER_TEMP/env" bash tools/setup_env.sh
+          melos run ci:setup
+
+      - name: Run Integration Tests (Simulator)
+        run: |
+          device="$(xcrun simctl list devices available --json | python3 -c 'import json,sys; print(next(d["udid"] for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l if d["name"].startswith("iPhone")))')"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device"
+          bash tools/test_on_device.sh "$device"
+
+  # ── Stage 4: Build Verification ──────────────────────────────────────────
+  build_android:
+    name: Build Android (APK)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Placeholder Firebase config
+        run: bash tools/setup_firebase_config.sh
+      # The hosted runner does not have room for a Gradle build otherwise. None of
+      # these are used here; Gradle installs the NDK version it needs itself.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk
+          sudo docker image prune --all --force >/dev/null
+          df -h /
+
+      - name: Build APK (Dev Flavor)
+        run: |
+          dart pub global activate melos 7.5.1
+          bash tools/setup_env.sh
+          melos run ci:setup
+          cd apps/flutter_base_app
+          flutter build apk --debug --flavor dev
+
+  build_ios:
+    name: Build iOS (unsigned)
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache/hosted
+            ~/.pub-cache/git
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      - name: Placeholder Firebase config
+        run: bash tools/setup_firebase_config.sh
+
+      - name: Build iOS
+        run: |
+          dart pub global activate melos 7.5.1
+          bash tools/setup_env.sh
+          melos run ci:setup
+          cd apps/flutter_base_app
+          # Signed builds are made by cd.yml.
+          flutter build ios --no-codesign --flavor dev -t lib/main.dart

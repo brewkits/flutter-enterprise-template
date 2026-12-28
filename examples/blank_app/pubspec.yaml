@@ -1,0 +1,30 @@
+name: blank_app
+description: "A new app on the base that changes it only through AppExtensions (adoption test)."
+version: 0.0.1
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_base_runtime: any
+  flutter_base_core: any
+  core_domain: any
+  core_network_api: any
+  go_router: ^18.0.2
+
+dev_dependencies:
+  flutter_base_ui: any
+  get_it: ^9.3.0
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+
+flutter:
+  uses-material-design: true

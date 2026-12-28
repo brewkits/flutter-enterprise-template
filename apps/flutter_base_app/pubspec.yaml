@@ -1,0 +1,66 @@
+name: flutter_base_app
+description: "The reference app: flutter_base_runtime with the Firebase, Sentry and device-security integrations."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get_it: ^9.3.0
+  flutter_base_runtime: any
+  flutter_base_firebase: any
+  flutter_base_sentry: any
+  flutter_base_security: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_base_ui: any
+  flutter_native_splash: ^2.4.7
+  very_good_analysis: ^10.1.0
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: "assets/images/splash_logo.png"
+  android_12:
+    image: "assets/images/splash_logo.png"
+    color: "#ffffff"
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  # The Xcode project has not been migrated to Swift Package Manager and several
+  # plugins do not support it. Without this, a machine with SPM on (the default,
+  # including CI) adds it during the build and the unsigned build then fails.
+  config:
+    enable-swift-package-manager: false
+
+  # Deferred Components — load non-critical features on demand (Android only).
+  # Each entry declares a name and the Dart library it loads lazily.
+  # Usage in code: `import 'package:feature_settings/...' deferred as settings;`
+  # then: `DeferredWidget(loader: settings.loadLibrary, builder: () => SettingsPage())`
+  #
+  # NOTE: Deferred components require PlayStore delivery channels (Android) and
+  # additional build.gradle config. Enable only when targeting Play Store distribution.
+  # deferred-components:
+  #   - name: settings_component
+  #     libraries:
+  #       - package:feature_settings/router/settings_routes.dart
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/mock_responses/GET/v1/setting/
+    - assets/mock_responses/POST/v1/auth/
+    - assets/mock_responses/GET/v1/demo/
+    - assets/mock_responses/GET/v1/users/
+    - assets/mock_responses/GET/todos/
+    - assets/mock_responses/GET/ota/

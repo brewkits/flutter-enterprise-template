@@ -1,0 +1,39 @@
+name: Update golden images
+
+# Redraws the images in goldens/ci on Linux, where CI compares them. Run it on
+# your branch, then: gh run download -n goldens, look at them, commit them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goldens:
+    name: Draw goldens/ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Draw the images
+        run: |
+          dart pub global activate melos 7.5.1
+          bash tools/setup_env.sh
+          melos run ci:setup
+          melos run update:goldens
+          git status --short
+
+      - name: Upload the images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: goldens
+          path: '**/test/**/goldens/ci/*.png'
+          if-no-files-found: error

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in the base or its packages does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problem? Do not use this form: see SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package version or tag (e.g. flutter_base-v1.0.0), or commit.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or code to reproduce
+      description: The smallest example you can make. A failing test is ideal.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Flutter version (`fvm flutter --version`), platform and OS version, flavor.

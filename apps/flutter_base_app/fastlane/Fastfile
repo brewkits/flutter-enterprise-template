@@ -1,0 +1,138 @@
+fastlane_version "2.0"
+
+default_platform(:android)
+
+# Absolute: `sh` runs in fastlane/, actions run in the folder above it, and a
+# relative path cannot be right for both.
+APP_DIR = File.expand_path("..", __dir__)
+
+def built_ipa
+  ipa = Dir.glob(File.join(APP_DIR, "build/ios/ipa/*.ipa")).max_by { |f| File.mtime(f) }
+  UI.user_error!("No IPA found in build/ios/ipa/") unless ipa
+  ipa
+end
+
+# The App Store Connect key from CI secrets. Without them (a local run)
+# fastlane asks for the Apple ID.
+def app_store_key
+  return nil unless ENV["APP_STORE_CONNECT_API_KEY_ID"].to_s != ""
+  app_store_connect_api_key(
+    key_id: ENV["APP_STORE_CONNECT_API_KEY_ID"],
+    issuer_id: ENV["APP_STORE_CONNECT_API_ISSUER_ID"],
+    key_content: ENV["APP_STORE_CONNECT_API_KEY_B64"],
+    is_key_content_base64: true
+  )
+end
+
+platform :android do
+  desc "Build and deploy Android to Firebase App Distribution"
+  lane :distribute_firebase do |options|
+    flavor = options[:flavor] || "dev"
+    app_id = ENV["FIREBASE_APP_ID_ANDROID"]
+    
+    # 1. Build the APK using Flutter
+    sh("cd .. && flutter build apk --release --flavor #{flavor} -t lib/main.dart --obfuscate --split-debug-info=build/symbols/android-#{flavor}")
+
+    # 2. Upload to Firebase
+    firebase_app_distribution(
+      app: app_id,
+      groups: "internal-testers",
+      release_notes: "Built from CI - Branch: #{ENV['GITHUB_REF_NAME']}",
+      android_artifact_type: "APK",
+      android_artifact_path: "#{APP_DIR}/build/app/outputs/flutter-apk/app-#{flavor}-release.apk"
+    )
+  end
+
+  desc "Capture Android Screenshots"
+  lane :screenshots do
+    screengrab
+  end
+
+  desc "Push Metadata and Screenshots to Google Play"
+  lane :metadata do
+    supply(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      metadata_path: "./fastlane/metadata/android"
+    )
+  end
+
+  desc "Build and deploy Android to Google Play (Production)"
+  lane :distribute_playstore do
+    flavor = "production"
+    
+    # 1. Build the AppBundle
+    sh("cd .. && flutter build appbundle --flavor #{flavor} -t lib/main.dart --obfuscate --split-debug-info=build/symbols/android-#{flavor}")
+
+    # 2. Upload to Google Play
+    supply(
+      track: "production",
+      aab: "#{APP_DIR}/build/app/outputs/bundle/#{flavor}Release/app-#{flavor}-release.aab"
+    )
+  end
+end
+
+platform :ios do
+  desc "Build and deploy iOS to Firebase App Distribution"
+  lane :distribute_firebase do |options|
+    flavor = options[:flavor] || "dev"
+    app_id = ENV["FIREBASE_APP_ID_IOS"]
+
+    # 1. Build and export ad-hoc IPA using Flutter (requires provisioning profiles)
+    sh("cd .. && flutter build ipa --flavor #{flavor} -t lib/main.dart --export-method ad-hoc --obfuscate --split-debug-info=build/symbols/ios-#{flavor}")
+    ipa_path = built_ipa
+
+    # 2. Upload to Firebase
+    firebase_app_distribution(
+      app: app_id,
+      groups: "internal-testers",
+      ipa_path: ipa_path
+    )
+  end
+
+  desc "Build and deploy iOS to TestFlight"
+  lane :distribute_testflight do |options|
+    flavor = "production"
+    
+    # 1. Build. The certificate and profile are installed by the CI job, or are
+    # already in the keychain of the Mac this runs on.
+    sh("cd .. && flutter build ipa --flavor #{flavor} -t lib/main.dart --export-method app-store --obfuscate --split-debug-info=build/symbols/ios-#{flavor}")
+    ipa_path = built_ipa
+
+    # 2. Upload to TestFlight
+    pilot(
+      api_key: app_store_key,
+      ipa: ipa_path,
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Capture iOS Screenshots"
+  lane :screenshots do
+    snapshot
+  end
+
+  desc "Push Metadata and Screenshots to App Store Connect"
+  lane :metadata do
+    deliver(
+      submit_for_review: false,
+      force: true,
+      skip_binary_upload: true
+    )
+  end
+
+  desc "Deploy iOS to App Store (Production)"
+  lane :distribute_appstore do
+    # Usually you would promote a TestFlight build rather than uploading a new one,
+    # but here's a direct upload for completeness.
+    flavor = "production"
+    sh("cd .. && flutter build ipa --flavor #{flavor} -t lib/main.dart --export-method app-store --obfuscate --split-debug-info=build/symbols/ios-#{flavor}")
+    ipa_path = built_ipa
+    deliver(
+      api_key: app_store_key,
+      ipa: ipa_path,
+      submit_for_review: true,
+      force: true
+    )
+  end
+end

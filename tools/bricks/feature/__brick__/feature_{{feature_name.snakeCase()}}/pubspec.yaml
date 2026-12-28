@@ -1,0 +1,31 @@
+name: feature_{{feature_name.snakeCase()}}
+description: "The {{feature_name.pascalCase()}} feature."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  core_bloc_base: any
+  core_domain: any
+  core_network_api: any
+  flutter_base_ui: any
+  get_it: ^9.3.0
+  go_router: ^18.0.2
+  injectable: ^2.5.0
+
+dev_dependencies:
+  flutter_base_testing: any
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  build_runner: ^2.14.0
+  injectable_generator: ^2.9.1
+  dio: any
+  mocktail: ^1.0.4
+  very_good_analysis: ^10.1.0

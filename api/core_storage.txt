@@ -1,0 +1,29 @@
+database/app_database.dart: class DatabaseEncryptionUnavailableException
+database/app_database.dart: class LocalDatabase
+database/app_database.dart: function applyDatabaseKey
+database/app_database.dart: function openEncryptedConnection
+database/app_database.dart: function openFeatureDatabase
+database/app_database.dart: function sqlite3mcVersion
+database/app_database.dart: function upgradeAtomically
+database/app_database.dart: library
+database/daos/api_cache_dao.dart: class ApiCacheDao
+database/daos/api_cache_dao.dart: function isCacheEntryExpired
+database/daos/api_cache_dao.dart: library
+database/daos/outbox_dao.dart: class OutboxDao
+database/daos/outbox_dao.dart: library
+database/database_key_provider.dart: class DatabaseKeyProvider
+database/database_key_provider.dart: library
+database/tables/api_cache_entries.dart: class ApiCacheEntries
+database/tables/api_cache_entries.dart: library
+database/tables/isolate_leases.dart: class IsolateLeases
+database/tables/isolate_leases.dart: library
+database/tables/outbox_items.dart: class OutboxItems
+database/tables/outbox_items.dart: library
+database/tables/users.dart: class Users
+database/tables/users.dart: library
+di/di.dart: function initMicroPackage
+di/di.dart: library
+local_storage/install_marker.dart: class InstallMarker
+local_storage/install_marker.dart: library
+local_storage/secure_storage.dart: class SecureStorage
+local_storage/secure_storage.dart: library

@@ -1,0 +1,44 @@
+domain/repositories/i_auth_repository.dart: class IAuthRepository
+domain/repositories/i_auth_repository.dart: library
+domain/repositories/i_biometric_login.dart: class IBiometricLogin
+domain/repositories/i_biometric_login.dart: library
+domain/repositories/i_session_starter.dart: class ISessionStarter
+domain/repositories/i_session_starter.dart: class NewSession
+domain/repositories/i_session_starter.dart: enum UserType
+domain/repositories/i_session_starter.dart: library
+domain/repositories/i_social_login.dart: class ISocialLogin
+domain/repositories/i_social_login.dart: class SocialCredential
+domain/repositories/i_social_login.dart: class SocialSignIn
+domain/repositories/i_social_login.dart: class SocialSignInProviders
+domain/repositories/i_social_login.dart: library
+domain/repositories/i_store_subscription.dart: class IStoreSubscription
+domain/repositories/i_store_subscription.dart: class NoStoreSubscription
+domain/repositories/i_store_subscription.dart: library
+domain/repositories/i_user_repository.dart: class IUserRepository
+domain/repositories/i_user_repository.dart: library
+domain/use_cases/delete_account_use_case.dart: class DeleteAccountUseCase
+domain/use_cases/delete_account_use_case.dart: library
+domain/use_cases/get_current_user_use_case.dart: class GetCurrentUserUseCase
+domain/use_cases/get_current_user_use_case.dart: library
+domain/use_cases/login_use_case.dart: class LoginUseCase
+domain/use_cases/login_use_case.dart: library
+domain/use_cases/logout_use_case.dart: class LogoutUseCase
+domain/use_cases/logout_use_case.dart: library
+feature_auth_api.dart: class DeleteAccountUseCase
+feature_auth_api.dart: class GetCurrentUserUseCase
+feature_auth_api.dart: class IAuthRepository
+feature_auth_api.dart: class IBiometricLogin
+feature_auth_api.dart: class ISessionStarter
+feature_auth_api.dart: class ISocialLogin
+feature_auth_api.dart: class IStoreSubscription
+feature_auth_api.dart: class IUserRepository
+feature_auth_api.dart: class LoginUseCase
+feature_auth_api.dart: class LogoutUseCase
+feature_auth_api.dart: class NewSession
+feature_auth_api.dart: class NoStoreSubscription
+feature_auth_api.dart: class SocialCredential
+feature_auth_api.dart: class SocialSignIn
+feature_auth_api.dart: class SocialSignInProviders
+feature_auth_api.dart: class User
+feature_auth_api.dart: enum UserType
+feature_auth_api.dart: library

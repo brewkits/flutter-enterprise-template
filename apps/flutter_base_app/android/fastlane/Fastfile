@@ -1,0 +1,14 @@
+default_platform(:android)
+
+platform :android do
+  desc "Upload Proguard mapping files and debug symbols to Sentry"
+  lane :upload_sentry_symbols do |options|
+    # Sentry CLI action to upload mapping file
+    sentry_upload_proguard(
+      auth_token: ENV["SENTRY_AUTH_TOKEN"],
+      org_slug: ENV["SENTRY_ORG"],
+      project_slug: ENV["SENTRY_PROJECT"],
+      proguard_txt_path: "../build/app/outputs/mapping/productionRelease/mapping.txt"
+    )
+  end
+end

@@ -1,0 +1,10 @@
+name: feature
+description: Enterprise Feature-First Scaffolding
+version: 0.2.0
+environment:
+  mason: ^0.1.2
+vars:
+  feature_name:
+    type: string
+    description: Feature name (e.g. auth, home)
+    prompt: What is the feature name?

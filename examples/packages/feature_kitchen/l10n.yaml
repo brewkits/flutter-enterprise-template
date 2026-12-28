@@ -1,0 +1,9 @@
+# Kitchen's own strings: this package's ARB files, not the base app's, which
+# every app built on the base ships. Registered through
+# AppExtensions.localizationsDelegates (examples/demo_app).
+arb-dir: lib/l10n/arb
+template-arb-file: kitchen_en.arb
+output-localization-file: kitchen_localizations.dart
+output-dir: lib/l10n/gen
+output-class: KitchenLocalizations
+nullable-getter: true

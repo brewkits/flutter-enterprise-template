@@ -1,0 +1,4 @@
+flutter_base_sentry.dart: class SentryIntegration
+flutter_base_sentry.dart: class SentryLogSink
+flutter_base_sentry.dart: class SinkLogTree
+flutter_base_sentry.dart: library

@@ -1,0 +1,300 @@
+name: flutter_base
+description: "Flutter Base Project Monorepo Root"
+publish_to: 'none'
+environment:
+  sdk: ^3.9.0
+
+workspace:
+  - apps/flutter_base_app
+  - packages/core/core_domain
+  - packages/core/core_error
+  - packages/core/core_bloc_base
+  - packages/core/core_storage_api
+  - packages/core/core_network_api
+  - packages/core/core_global_states
+  - packages/core/core_utils
+  - packages/core/core_storage
+  - packages/core/core_network
+  - packages/flutter_base_core
+  - packages/flutter_base_ui
+  - packages/features/feature_auth
+  - packages/features/feature_auth_api
+  - packages/features/feature_home
+  - packages/features/feature_settings
+  - packages/features/feature_splash
+  - packages/flutter_base_runtime
+  - packages/flutter_base_testing
+  - packages/integrations/flutter_base_firebase
+  - packages/integrations/flutter_base_local_notifications
+  - packages/integrations/flutter_base_purchases
+  - packages/integrations/flutter_base_security
+  - packages/integrations/flutter_base_sentry
+  - packages/integrations/flutter_base_social_login
+  # Demo features and the app that shows them; not part of the base app.
+  - examples/demo_app
+  - examples/blank_app
+  - examples/shop_app
+  - examples/news_app
+  - examples/packages/feature_partner_demo
+  - examples/packages/feature_pos
+  - examples/packages/feature_kitchen
+  - examples/packages/feature_cockpit
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+# Native build options. package:sqlite3 3.x bundles its own SQLite through a
+# build hook; this picks its SQLCipher 4 build so the local database stays
+# encrypted (it replaced the discontinued sqlcipher_flutter_libs). These
+# options are read from the workspace root only. See
+# https://github.com/simolus3/sqlite3.dart/blob/main/sqlite3/doc/hook.md
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+dev_dependencies:
+  melos: ^7.5.1
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  equatable: ^2.0.8
+  flutter_bloc: ^9.1.1
+  freezed: ^3.2.3
+  json_serializable: ^6.13.1
+  injectable_generator: ^2.9.1
+  envied_generator: ^1.3.4
+  drift_dev: ^2.30.0
+  source_gen: ^4.2.2
+
+melos:
+  name: flutter_base
+  repository: https://github.com/brewkits/flutter-enterprise-template
+  packages:
+    - apps/**
+    - packages/**
+    - examples/**
+  command:
+    bootstrap:
+      usePubWorkspace: true
+      runPubGetInParallel: true
+    version:
+      branch: main
+  scripts:
+    create:feature:
+      run: dart run tools/create_feature.dart
+      description: Create a feature package from a brick and add it to the workspace (see tools/bricks/feature/README.md).
+    check:scaffold:
+      run: bash tools/check_scaffold.sh
+      description: Generate one package from each feature brick, then analyze and test it.
+    boot:
+      run: dart run melos bootstrap
+      description: Bootstrap the workspace.
+    clean:
+      run: dart run melos clean
+      description: Clean all packages.
+    gen:
+      # Always the whole workspace: build_runner treats the pub workspace as
+      # one build, so a --build-filter (or a run inside one package) deletes
+      # the generated files of every other package.
+      run: dart run build_runner build --workspace --delete-conflicting-outputs
+      description: Run build_runner build for the entire workspace.
+    watch:
+      run: dart run build_runner watch --workspace --delete-conflicting-outputs
+      description: Run build_runner watch for the entire workspace (incremental).
+    test:all:
+      run: |
+        dart run melos exec --concurrency=4 --dir-exists="test" --fail-fast -- "flutter test --exclude-tags=golden" && \
+        dart run melos run test:crash
+      description: Run all unit and widget tests in parallel (excluding goldens), then test:crash.
+    test:crash:
+      # On its own, after the others: see packages/flutter_base_core/dart_test.yaml.
+      run: cd packages/flutter_base_core && flutter test --run-skipped --tags=own-process
+      description: Kill the app in a separate process at the worst moments and start it again.
+    test:goldens:
+      # Exit 79 means "no tests match the requested tag selectors", which is
+      # the normal result for every package that has no golden tests. Without
+      # swallowing just that code the script fails whenever any such package
+      # exists — i.e. always — while real golden failures (exit 1) still fail.
+      run: dart run melos exec --concurrency=2 --dir-exists="test" -- "flutter test --tags=golden || [ \$? -eq 79 ]"
+      description: Run golden tests only.
+    update:goldens:
+      run: dart run melos exec --concurrency=1 --dir-exists="test" -- "flutter test --update-goldens --tags=golden || [ \$? -eq 79 ]"
+      description: Update/regenerate all golden files.
+    test:mock_server:
+      run: cd tools/mock_server && dart pub get && dart test
+      description: Run the stateful mock backend's own tests (pure Dart).
+    test:integration:
+      run: |
+        cd apps/flutter_base_app && flutter test integration_test/login_flow_test.dart --flavor dev
+      description: Run E2E integration tests on a connected device/emulator.
+    test:on_device:
+      run: bash tools/test_on_device.sh "$DEVICE"
+      description: "Run the demo's end-to-end tests. Usage: DEVICE=<emulator or simulator id> melos run test:on_device"
+    analyze:
+      # One package first: it builds the lint plugin (packages/flutter_base_lints)
+      # into the analyzer's cache. Started together on a clean machine, the
+      # analyzers rewrite that file while another one reads it, and crash.
+      run: |
+        dart run melos exec --scope=core_error -- "flutter analyze"
+        dart run melos exec --concurrency=4 -- "flutter analyze"
+      description: Run static analysis on every package.
+    analyze:selective:
+      run: dart run melos exec --diff="origin/main" -- "flutter analyze"
+      description: Run static analysis only on packages changed since origin/main.
+    test:selective:
+      run: dart run melos exec --diff="origin/main" --dir-exists="test" -- "flutter test --exclude-tags=golden"
+      description: Run unit tests only on packages changed since origin/main (excluding goldens).
+    check:architecture:
+      run: dart run tools/enforce_architecture.dart
+      description: Enforce structural rules (No cross-feature imports).
+    check:deps:
+      run: dart run tools/check_unused_deps.dart
+      description: Fail on dependencies that no file in lib/ or bin/ imports.
+    check:api:
+      run: dart run tools/check_public_api.dart
+      description: Fail when a base package's public API differs from the snapshot in api/.
+    api:update:
+      run: dart run tools/check_public_api.dart --update
+      description: Rewrite the public API snapshot in api/ after an intended change.
+    check:lean:
+      run: dart run tools/check_lean_deps.dart
+      description: Fail when flutter_base_runtime or blank_app reaches Firebase, Sentry or device-security packages.
+    clean:deep:
+      run: |
+        dart run melos exec -- "flutter clean"
+        find . -name "pubspec.lock" -delete
+        find . -name ".dart_tool" -type d -exec rm -rf {} +
+        rm -rf apps/flutter_base_app/ios/Pods
+        rm -rf apps/flutter_base_app/ios/Podfile.lock
+        dart run melos bootstrap
+      description: Perform a deep clean of all packages and native build artifacts.
+    setup:env:
+      run: bash tools/setup_env.sh
+      description: Setup default environment file.
+    get:
+      run: dart run melos exec -- "flutter pub get"
+      description: Run pub get for all packages.
+    build:apk:dev:
+      run: |
+        cd apps/flutter_base_app && flutter build apk --flavor dev -t lib/main.dart
+      description: Build Development APK.
+    build:apk:qc:
+      run: |
+        cd apps/flutter_base_app && flutter build apk --flavor qc -t lib/main.dart
+      description: Build QC APK.
+    build:apk:staging:
+      run: |
+        cd apps/flutter_base_app && flutter build apk --flavor staging -t lib/main.dart --obfuscate --split-debug-info=build/symbols/android-staging
+      description: Build Staging APK.
+    build:apk:prod:
+      run: |
+        cd apps/flutter_base_app && flutter build apk --flavor production -t lib/main.dart --obfuscate --split-debug-info=build/symbols/android
+      description: Build Production APK (obfuscated; keep build/symbols to read crash reports).
+    ci:setup:
+      # flutter_base_lints is outside the pub workspace (its analyzer pins
+      # differ), so bootstrap skips it; without its own pub get, `dart analyze`
+      # at the root reports dozens of errors on a fresh clone.
+      run: |
+        dart run melos bootstrap
+        dart pub get --directory packages/flutter_base_lints
+        dart run melos run gen
+      description: Full setup for CI environment.
+    check:ssl:
+      run: |
+        dart run tools/check_ssl_config.dart
+      description: Verify the pinned certificates are well formed (none is a warning).
+    check:ssl:release:
+      run: |
+        dart run tools/check_ssl_config.dart --release
+      description: Like check:ssl, but an empty pin list fails (RestClient blocks all traffic without pins).
+    check:build-env:prod:
+      run: |
+        dart run tools/check_build_env.dart --flavor production
+      description: Verify the .env envied compiles in is a real production config (env=production, no placeholders, https apiUrl).
+    get:ssl:fingerprint:
+      run: |
+        bash tools/get_ssl_fingerprints.sh ${ARGS}
+      description: "Extract SHA-256 fingerprint from a live server. Usage: melos run get:ssl:fingerprint -- api.yourapp.com"
+    check:env:
+      run: |
+        dart run tools/check_env.dart
+      description: Verify all required environment files and keys exist.
+    check:licenses:
+      run: dart run tools/check_licenses.dart
+      description: Refuse a dependency whose licence is not MIT, BSD or Apache-2.0.
+    check:l10n:
+      run: |
+        dart run tools/check_l10n.dart
+      description: >-
+        Report missing translation keys per locale (not yet part of
+        ci:build:prod — there is existing translation debt; see the
+        script's output).
+    bump:version:
+      run: |
+        dart run tools/bump_version.dart
+      description: Interactively bump the app version in apps/flutter_base_app/pubspec.yaml.
+    build:ipa:prod:
+      run: |
+        cd apps/flutter_base_app && flutter build ipa --flavor production -t lib/main.dart --export-method app-store --obfuscate --split-debug-info=build/symbols/ios
+      description: Build Production IPA for App Store.
+    build:ipa:staging:
+      run: |
+        cd apps/flutter_base_app && flutter build ipa --flavor staging -t lib/main.dart --export-method ad-hoc --obfuscate --split-debug-info=build/symbols/ios-staging
+      description: Build Staging IPA (ad-hoc distribution).
+    ci:test:
+      # Goldens are included: they exercise the shared components too. Each
+      # package gets a generated test importing all its lib/ files for the
+      # run, so a file no test loads counts as 0% instead of being left out
+      # of the report (tools/coverage_all_files.dart).
+      run: |
+        dart run tools/coverage_all_files.dart --write
+        dart run melos exec --concurrency=2 --dir-exists="test" -- "bash \$MELOS_ROOT_PATH/tools/test_with_coverage.sh"
+        status=$?
+        dart run tools/coverage_all_files.dart --clean
+        [ $status -eq 0 ] || exit $status
+        dart run melos run test:crash
+      description: Run all tests, goldens included, with coverage (for CI).
+    check:consumer:
+      # Slow (a full code generation in a separate worktree). Needs a clean tree.
+      run: bash tools/check_consumer.sh
+      description: Build blank_app outside the workspace against a release tree, as an app in another repository would.
+    check:coverage:
+      # Run ci:test first. Fails below 85% hand-written line coverage, or below
+      # a sensitive folder's own floor. Raise the floors when coverage rises
+      # (87.0% at 1.0.0), never lower them.
+      run: >-
+        dart run tools/check_coverage.dart --min 85
+        --min-in packages/core/core_network/lib=90
+        --min-in packages/core/core_storage/lib=90
+        --min-in packages/features/feature_auth/lib=85
+        --min-in packages/integrations/flutter_base_firebase/lib=80
+        --min-in packages/integrations/flutter_base_security/lib=90
+        --min-in packages/integrations/flutter_base_purchases/lib=85
+        --by-package --out coverage_merged.info
+      description: Merge the coverage of every package and enforce the floors.
+    ci:build:prod:
+      run: |
+        dart run melos run check:ssl:release
+        dart run melos run check:build-env:prod
+        dart run melos run check:architecture
+        dart run melos run analyze
+        dart run melos run ci:test
+        dart run melos run build:apk:prod
+      description: Full production build gate (SSL pins + build env + arch check + analyze + test + build).
+    deploy:firebase:android:
+      run: |
+        cd apps/flutter_base_app && bundle exec fastlane android distribute_firebase flavor:dev
+      description: Deploy Android Dev flavor to Firebase locally.
+    deploy:firebase:ios:
+      run: |
+        cd apps/flutter_base_app && bundle exec fastlane ios distribute_firebase flavor:dev
+      description: Deploy iOS Dev flavor to Firebase locally.
+    deploy:testflight:
+      run: |
+        cd apps/flutter_base_app && bundle exec fastlane ios distribute_testflight
+      description: Deploy iOS Production flavor to TestFlight locally.
+

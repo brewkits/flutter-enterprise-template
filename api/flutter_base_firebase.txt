@@ -1,0 +1,3 @@
+flutter_base_firebase.dart: class CrashlyticsLogTree
+flutter_base_firebase.dart: class FirebaseIntegration
+flutter_base_firebase.dart: library

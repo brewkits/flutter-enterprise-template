@@ -1,0 +1,59 @@
+# The documentation site (tools/docs_site). Checked on a pull request that
+# changes it; published only by hand, from main: Actions → Docs → Run workflow
+# → publish. Everybody on the internet can then read it.
+#
+# First time: Settings → Pages → Source: GitHub Actions. On a private
+# repository that needs a paid plan.
+name: Docs
+
+on:
+  pull_request:
+    paths: ['doc/**', 'tools/docs_site/**', 'packages/integrations/*/README.md', '.github/workflows/docs.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish it for everybody'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Build (broken links and private details fail it)
+        run: |
+          pip install -r tools/docs_site/requirements.txt
+          python tools/docs_site/build.py
+
+      - name: Keep the site
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/docs_site/site
+
+  publish:
+    name: Publish
+    needs: build
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

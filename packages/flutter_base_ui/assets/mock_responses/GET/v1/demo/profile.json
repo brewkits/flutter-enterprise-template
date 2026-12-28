@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "data": {
+    "id": 1,
+    "full_name": "Enterprise Demo User",
+    "email": "demo@brewkits.base",
+    "avatar_url": "https://i.pravatar.cc/300",
+    "role": "Lead Architect",
+    "company": "BrewKits Enterprise"
+  }
+}

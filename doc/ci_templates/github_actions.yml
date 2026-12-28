@@ -1,0 +1,70 @@
+name: Flutter Base Universal CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify_and_test:
+    name: Verify & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+
+      - name: Bootstrap Workspace
+        run: make bs
+
+      - name: Quality & Security Gates
+        run: make ci_verify
+
+      - name: Run Tests
+        run: make ci_test
+
+  build_android:
+    name: Build Android AppBundle
+    needs: verify_and_test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          
+      - name: Bootstrap Workspace
+        env:
+          ENV_PRODUCTION: ${{ secrets.ENV_PRODUCTION }}
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          STRICT: '1'
+        run: |
+          [ -n "$ENV_PRODUCTION" ] || { echo "::error::Secret ENV_PRODUCTION is not set."; exit 1; }
+          printf '%s\n' "$ENV_PRODUCTION" > "$RUNNER_TEMP/env"
+          ENV_FILE="$RUNNER_TEMP/env" make bs
+          rm -f "$RUNNER_TEMP/env"
+
+      - name: Build Android
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: make ci_build_android
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-appbundle
+          path: apps/flutter_base_app/build/app/outputs/bundle/productionRelease/*.aab
+          retention-days: 7

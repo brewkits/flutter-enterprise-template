@@ -1,0 +1,52 @@
+name: core_network
+description: "The HTTP client and its interceptors, offline cache and outbox, session refresh, certificate pinning, background sync and signed OTA modules."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  core_bloc_base:
+    path: ../core_bloc_base
+  core_domain:
+    path: ../core_domain
+  core_error:
+    path: ../core_error
+  core_global_states:
+    path: ../core_global_states
+  core_network_api:
+    path: ../core_network_api
+  core_storage:
+    path: ../core_storage
+  core_storage_api:
+    path: ../core_storage_api
+  core_utils:
+    path: ../core_utils
+  connectivity_plus: ^7.3.1
+  crypto: ^3.0.6
+  dio: ^5.11.1
+  drift: ^2.32.0
+  flutter_udid: ^4.1.6
+  get_it: ^9.3.0
+  injectable: ^2.5.0
+  json_annotation: ^4.9.0
+  meta: any
+  native_workmanager: ^1.8.1
+  pretty_dio_logger: ^1.4.0
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.14.0
+  flutter_base_testing: any
+  glados: ^1.1.7
+  injectable_generator: ^2.9.1
+  mocktail: ^1.0.4
+  package_info_plus: any
+  very_good_analysis: ^10.1.0

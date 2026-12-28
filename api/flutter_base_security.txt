@@ -1,0 +1,3 @@
+flutter_base_security.dart: class AppSecurityService
+flutter_base_security.dart: class SecurityIntegration
+flutter_base_security.dart: library

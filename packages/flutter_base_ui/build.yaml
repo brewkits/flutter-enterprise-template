@@ -1,0 +1,9 @@
+targets:
+  $default:
+    builders:
+      # widgetbook_generator's telemetry builder sends a usage event (keyed on
+      # a hash of the git user's email) to Mixpanel on every build_runner run
+      # outside CI. Builds of this repository must not call third parties.
+      # https://docs.widgetbook.io/telemetry
+      widgetbook_generator:telemetry:
+        enabled: false

@@ -1,0 +1,16 @@
+flutter_base_purchases.dart: class BillingPeriod
+flutter_base_purchases.dart: class Entitlement
+flutter_base_purchases.dart: class InAppPurchaseStore
+flutter_base_purchases.dart: class PurchaseStore
+flutter_base_purchases.dart: class PurchasesConfig
+flutter_base_purchases.dart: class PurchasesIntegration
+flutter_base_purchases.dart: class StoreProduct
+flutter_base_purchases.dart: class StorePurchase
+flutter_base_purchases.dart: class SubscriptionCubit
+flutter_base_purchases.dart: class SubscriptionState
+flutter_base_purchases.dart: enum BillingUnit
+flutter_base_purchases.dart: enum PurchasePhase
+flutter_base_purchases.dart: enum StorePurchaseStatus
+flutter_base_purchases.dart: library
+flutter_base_purchases.dart: variable paywallPath
+flutter_base_purchases.dart: variable purchasesRoutes

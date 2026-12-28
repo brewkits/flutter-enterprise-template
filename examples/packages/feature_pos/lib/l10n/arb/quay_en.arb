@@ -1,0 +1,180 @@
+{
+  "@@locale": "en",
+  "appTitle": "Quầy (pop-up POS)",
+  "fakeMoney": "Fake money, from the mock server",
+  "openShiftTitle": "Open a shift",
+  "openShiftHint": "Pick your stall. All stalls sell from one stock.",
+  "openShift": "Open shift",
+  "closeShift": "Close shift",
+  "sellTitle": "Sell",
+  "online": "Online",
+  "offline": "Offline, still selling",
+  "syncNow": "Send now",
+  "menuStale": "Using the menu saved on this device",
+  "emptyMenu": "No menu yet. Pull down to load it when online.",
+  "cartEmpty": "Tap an item to add it",
+  "clearCart": "Clear",
+  "currentOrder": "Current order",
+  "total": "Total",
+  "soldOutBadge": "Sold out",
+  "addOne": "Add one",
+  "removeOne": "Remove one",
+  "payTitle": "Take payment",
+  "payHint": "The customer scans with their wallet. This is the demo account's fake code.",
+  "customerScanned": "Customer scanned",
+  "paying": "Recording the sale…",
+  "ordersTitle": "Orders this shift",
+  "noOrders": "No orders yet this shift",
+  "newSale": "New sale",
+  "viewOrders": "Orders",
+  "closeShiftTitle": "Close the shift?",
+  "cancel": "Cancel",
+  "switchCashier": "Switch cashier",
+  "switchCashierBody": "You will be signed out. Your open shift and the sales not sent yet stay on this device for you, and go out when you sign in again. The next cashier never sees them.",
+  "noticeBody": "Tap to see the shift report and check the money.",
+  "reportTitle": "Shift report",
+  "reportLocked": "Only the cashier can see the shift's takings.",
+  "reportUnlockReason": "Confirm it's you to see the shift's takings",
+  "serverCheck": "Checked against the server",
+  "serverWaiting": "Not everything is sent yet. The check runs once it is.",
+  "serverUnavailable": "Could not reach the server.",
+  "retry": "Retry",
+  "shiftOpen": "Shift still open",
+  "stallNamed": "Stall {name}",
+  "@stallNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingWritesCount": "{n} waiting to send",
+  "@pendingWritesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stockNone": "Sold out",
+  "stockCount": "{n} left",
+  "@stockCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chargeAmount": "Charge {amount}",
+  "@chargeAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCountOf": "{n, plural, =1{1 item} other{{n} items}}",
+  "@itemCountOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shiftTotalOf": "Taken {amount}",
+  "@shiftTotalOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closeShiftBodyWaiting": "{n} writes are still waiting. They are sent on their own, even with the app closed, and you are told when they are.",
+  "@closeShiftBodyWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "closeShiftBodyDone": "The shift report goes to the server to be checked.",
+  "noticeTitleAt": "Shift at {stall} sent",
+  "@noticeTitleAt": {
+    "placeholders": {
+      "stall": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOrdersOf": "{n, plural, =1{1 order} other{{n} orders}}",
+  "@reportOrdersOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportPaidOf": "{n} paid",
+  "@reportPaidOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportSoldOutOf": "{n} sold out, not charged",
+  "@reportSoldOutOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFailedOf": "{n} did not go through",
+  "@reportFailedOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportQueuedOf": "{n} still waiting to send",
+  "@reportQueuedOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "serverMatchesOf": "{paid, plural, =1{Matches: the server has 1 paid order, {amount} in total.} other{Matches: the server has {paid} paid orders, {amount} in total.}}",
+  "@serverMatchesOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "int"
+      }
+    }
+  },
+  "serverDiffersOf": "Differs: this device says {local}, the server {server}.",
+  "@serverDiffersOf": {
+    "placeholders": {
+      "local": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "statusQueued": "Waiting to send",
+  "statusPaid": "Paid",
+  "statusSoldOut": "Sold out, not charged",
+  "statusFailed": "Did not go through",
+  "statusDetailQueued": "Saved on this device. It goes out on its own once the network answers, exactly once. Tap Send now to send it at once.",
+  "statusDetailPaid": "The customer paid; the kitchen has it.",
+  "statusDetailSoldOut": "Another stall sold the last one. The payment was cancelled before it was sent, so the customer was not charged.",
+  "statusDetailFailed": "See the reason below.",
+  "shiftNotFound": "This shift is not on your account. Sign in as the cashier who sold it."
+}

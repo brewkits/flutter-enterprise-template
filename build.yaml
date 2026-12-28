@@ -1,0 +1,17 @@
+targets:
+  $default:
+    sources:
+      include:
+        - $package$
+        - lib/**
+        - environment/**
+        - pubspec.yaml
+        - build.yaml
+        - analysis_options.yaml
+    builders:
+      envied_generator|envied:
+        options:
+          override: true
+      # See packages/flutter_base_ui/build.yaml: no build-time telemetry.
+      widgetbook_generator:telemetry:
+        enabled: false

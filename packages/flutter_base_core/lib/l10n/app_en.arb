@@ -1,0 +1,255 @@
+{
+  "settings": "Settings",
+  "language": "Language",
+  "darkMode": "Dark Mode",
+  "theme": "Theme",
+  "english": "English",
+  "japanese": "Japanese",
+  "vietnamese": "Vietnamese",
+  "apiUnknowErrorMessage": "An unknown error occurred. Please try again later.",
+  "apiNoNetworkErrorMessage": "No internet connection. Please check your network.",
+  "apiTimeoutErrorMessage": "Request timeout. Please try again.",
+  "apiInternalServerErrorMessage": "Internal server error. Please contact support.",
+  "internalServerError": "Something went wrong on our side. Please try again in a moment.",
+  "serviceUnavailable": "The service is busy right now. Please try again in a moment.",
+  "unprocessableEntity": "Some of the information could not be accepted. Please check it and try again.",
+  "notFound": "We couldn't find what you were looking for.",
+  "forbidden": "You don't have permission to do this.",
+  "unauthorized": "That didn't work. Please check your details and try again.",
+  "badRequest": "That request couldn't be completed. Please check and try again.",
+  "sessionExpired": "Session expired. Please log in again.",
+  "networkError": "No connection. Please check your internet and try again.",
+  "integrityCheckFailed": "Security check failed. This device may be compromised.",
+  "biometricNotSetUp": "Biometric login is not set up. Please log in with your password first.",
+  "biometricLoginLabel": "Login with Biometrics",
+  "biometricAuthReason": "Please authenticate to log in",
+  "dateYear": "Year",
+  "dateMonth": "Month",
+  "dateDay": "Day",
+  "relativeToday": "Today",
+  "relativeYesterday": "Yesterday",
+  "relativeTomorrow": "Tomorrow",
+  "birthDateSuffix": " ",
+  "ageYearsOld": "{age}",
+  "@ageYearsOld": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "weekdayMonday": "Monday",
+  "weekdayTuesday": "Tuesday",
+  "weekdayWednesday": "Wednesday",
+  "weekdayThursday": "Thursday",
+  "weekdayFriday": "Friday",
+  "weekdaySaturday": "Saturday",
+  "weekdaySunday": "Sunday",
+  "storagePermissionDenied": "Storage permission denied.",
+  "downloadLinkExpired": "Download link expired.",
+  "downloadServerError": "Download server error.",
+  "downloadInvalidResponse": "Invalid response from server.",
+  "downloadEmptyFile": "Downloaded file is empty.",
+  "downloadTimeout": "Download timed out.",
+  "downloadNetworkError": "Network error during download.",
+  "downloadFailed": "Download failed.",
+  "duplicateError": "This already exists.",
+  "emailAddress": "Email Address",
+  "hintEmail": "name@company.com",
+  "pleaseInputValidEmail": "Please enter a valid email address",
+  "password": "Password",
+  "hintPassword": "********",
+  "requiredPassword": "Password is required",
+  "login": "Login",
+  "homePage": "Home",
+  "homeShortcutsTitle": "SHORTCUTS",
+  "logout": "Logout",
+  "logoutSubtitle": "Changes not sent yet stay on this device and go out when you sign in again.",
+  "others": "Others",
+  "unknown": "Unknown",
+  "ok": "OK",
+  "noData": "No data available",
+  "retry": "Retry",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "search": "Search",
+  "delete": "Delete",
+  "copy": "Copy",
+  "reset": "Reset",
+  "time": "Time",
+  "searchViewText": "Search...",
+  "unarchive_message": "Unarchive",
+  "archive_message": "Archive",
+  "youCanAttachUpToNumFiles": "You can attach up to {max} files.",
+  "@youCanAttachUpToNumFiles": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "totalSizeAttachExceedMB": "Total file size cannot exceed {mb}MB.",
+  "@totalSizeAttachExceedMB": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "loading": "Loading",
+  "pushNotificationsUnavailable": "Push notifications may be unavailable. Please restart the app if needed.",
+  "moduleLoadFailed": "This part of the app could not load.",
+  "@moduleLoadFailed": {
+    "description": "Shown when a lazily loaded module fails."
+  },
+  "campaignUnavailable": "No campaign content is available right now.",
+  "@campaignUnavailable": {
+    "description": "Campaign page fallback when the server has no content."
+  },
+  "conflict": "This was changed somewhere else. Refresh and try again.",
+  "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "savedWillSync": "Saved. It will be sent as soon as you're back online.",
+  "sslPinningFailed": "We couldn't make a secure connection. Please update the app.",
+  "userNotExisted": "The email or password is incorrect.",
+  "invalidParameters": "Please check the information you entered.",
+  "emailRequired": "Please enter your email.",
+  "passwordRequired": "Please enter your password.",
+  "biometricLockedOut": "Too many attempts. Use your password, or try again later.",
+  "biometricEnrollmentChanged": "Your fingerprints or face ID changed. Sign in with your password again.",
+  "biometricFailed": "Authentication failed. Try again.",
+  "biometricUnavailable": "Biometrics are not set up on this device.",
+  "biometricGateLocked": "Authenticate to view this content",
+  "biometricGateUnlock": "Unlock",
+  "passwordTooShort": "Use at least 8 characters.",
+  "passwordNeedsUppercase": "Add at least one uppercase letter.",
+  "passwordNeedsLowercase": "Add at least one lowercase letter.",
+  "passwordNeedsDigit": "Add at least one number.",
+  "fieldRequired": "This field is required.",
+  "invalidPhone": "Please enter a valid phone number.",
+  "otpRequired": "Please enter the code we sent you.",
+  "invalidOtp": "The code is digits only. Check it and try again.",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to your account to continue.",
+  "homeUnreadNotifications": "{count, plural, =0{No unread notifications} =1{1 unread notification} other{{count} unread notifications}}",
+  "homeGreetingSubtitle": "Here is what you can try today.",
+  "@homeUnreadNotifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forceUpdateTitle": "Update required",
+  "forceUpdateBody": "A new version of the app is required to continue. Please update to keep using the app.",
+  "forceUpdateButton": "Update now",
+  "consentTitle": "Help us improve the app",
+  "consentBody": "With your permission, the app sends usage statistics and crash reports. They never include your messages, passwords or payment details. You can change this at any time in Settings.",
+  "consentAnalytics": "Usage statistics",
+  "consentAnalyticsDetail": "Which screens and features are used, so we know what to improve.",
+  "consentCrashReports": "Crash reports",
+  "consentCrashReportsDetail": "What went wrong when the app crashes or shows an error, so we can fix it.",
+  "consentDecline": "Don't allow",
+  "consentAllowAll": "Allow all",
+  "consentChooseEach": "Choose for each",
+  "consentSave": "Save choices",
+  "privacySection": "Privacy",
+  "accountSection": "Account",
+  "deleteAccount": "Delete account",
+  "deleteAccountSubtitle": "Permanently delete your account and its data",
+  "biometricSetting": "Sign in with biometrics",
+  "biometricSettingSubtitle": "Use your fingerprint or face to sign in and to open the app",
+  "biometricEnableReason": "Confirm it's you to turn on biometric sign-in",
+  "deleteAccountConfirmTitle": "Delete your account?",
+  "deleteAccountConfirmBody": "Your account and the data stored with it will be deleted permanently, and you will be signed out on this device. This can't be undone.",
+  "deleteAccountFailed": "Your account could not be deleted. Check your connection and try again.",
+  "accountDeleted": "Your account has been deleted.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "continueAsGuest": "Continue without signing in",
+  "orSignInWith": "or",
+  "continueWith": "Continue with {provider}",
+  "@continueWith": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialLoginRejected": "That sign-in didn't work. Try again, or use your email and password.",
+  "socialAccountExists": "This email already has an account. Sign in with your password.",
+  "purchaseFailed": "The purchase didn't go through.",
+  "storeUnavailable": "The store is not available right now. Try again later.",
+  "purchasePending": "Waiting for your payment. The subscription starts once it's paid.",
+  "purchaseOfAnotherAccount": "This subscription belongs to another account. Sign in with that account to use it.",
+  "purchaseBeingConfirmed": "Your payment went through. We're confirming it; you don't need to pay again.",
+  "nothingToRestore": "No subscription was found to restore.",
+  "subscriptionActive": "Your subscription is active.",
+  "paywallTitle": "Choose a plan",
+  "paywallRenewal": "The subscription renews automatically at the price shown until you cancel. You can cancel at any time in the store.",
+  "paywallSubscribe": "Subscribe",
+  "paywallRestore": "Restore purchases",
+  "paywallManage": "Manage subscription",
+  "paywallTerms": "Terms of use",
+  "paywallPrivacy": "Privacy policy",
+  "subscriptionRenewsOn": "Renews on {date}",
+  "@subscriptionRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Ends on {date}",
+  "@subscriptionEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerDays": "{count, plural, =1{{price} per day} other{{price} every {count} days}}",
+  "@pricePerDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerWeeks": "{count, plural, =1{{price} per week} other{{price} every {count} weeks}}",
+  "@pricePerWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonths": "{count, plural, =1{{price} per month} other{{price} every {count} months}}",
+  "@pricePerMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerYears": "{count, plural, =1{{price} per year} other{{price} every {count} years}}",
+  "@pricePerYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountKeepsSubscription": "You have a subscription. Deleting the account doesn't cancel it: cancel it in the store first, or you will still be charged."
+}

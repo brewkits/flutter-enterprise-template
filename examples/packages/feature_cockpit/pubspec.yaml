@@ -1,0 +1,44 @@
+name: feature_cockpit
+description: "Buồng lái sự cố — resilience cockpit for the Quầy demo (non-production builds only). Breaks the mock server on purpose and shows what the base does about it: outbox queue, server counters, money conservation."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  core_network_api: any
+  flutter_base_core: any
+
+  dio: any
+  equatable: ^2.0.8
+  flutter_bloc: ^9.1.1
+  injectable: ^2.5.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_base_testing: any
+  # Golden tests of the demo screens (Ahem font, deterministic; see test/flutter_test_config.dart)
+  alchemist: ^0.14.0
+  mocktail: ^1.0.4
+  bloc_test: ^10.0.0
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  injectable_generator: ^2.9.1
+  drift: ^2.28.1
+  # Stateful fake backend (see tools/mock_server/README.md)
+  flutter_base_mock_server:
+    path: ../../../tools/mock_server
+
+flutter:
+  generate: true
+  uses-material-design: true

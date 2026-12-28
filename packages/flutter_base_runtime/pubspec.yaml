@@ -1,0 +1,71 @@
+name: flutter_base_runtime
+description: "Runs an app on flutter_base: runFlutterBase, AppExtensions, the app shell (router, DI, start-up). Firebase, Sentry and device security are optional integrations."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+
+  # Core & UI (workspace packages — path resolved automatically)
+  flutter_base_core: any
+  flutter_base_ui: any
+
+  # Features (Modularized — workspace packages)
+  feature_auth: any
+  feature_home: any
+  feature_settings: any
+  feature_splash: any
+
+  get_it: ^9.3.0
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
+  injectable: ^2.7.1+4
+  flutter_native_splash: ^2.4.7
+  go_router: ^18.0.2
+  flutter_bloc: ^9.1.1
+  flutter_phoenix: ^1.1.0
+  core_domain: any
+  core_network_api: any
+  dio: any
+  core_global_states: any
+  core_storage_api: any
+
+dev_dependencies:
+  flutter_secure_storage_platform_interface: any
+  feature_auth_api: any
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  envied_generator: ^1.3.4
+  freezed: ^3.2.3
+  json_serializable: ^6.13.1
+  
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+  flutter_base_testing: any
+  flutter_base_mock_server:
+    path: ../../tools/mock_server
+  flutter_secure_storage: any
+  path_provider_platform_interface: any
+  plugin_platform_interface: any
+  network_image_mock: ^2.1.1
+  injectable_generator: ^2.9.1
+  drift_dev: ^2.32.0
+  core_error: any
+  core_bloc_base: any
+
+flutter:
+  generate: true
+  uses-material-design: true

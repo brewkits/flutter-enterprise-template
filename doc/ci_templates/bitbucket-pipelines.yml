@@ -1,0 +1,40 @@
+image: ghcr.io/cirruslabs/flutter:3.44.9
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Analyze & Quality Gates
+          caches:
+            - pub-cache
+          script:
+            - export PATH="$PATH:$HOME/.pub-cache/bin"
+            - make bs
+            - make ci_verify
+      - step:
+          name: Test
+          caches:
+            - pub-cache
+          script:
+            - export PATH="$PATH:$HOME/.pub-cache/bin"
+            - make bs
+            - make ci_test
+
+  branches:
+    main:
+      - step:
+          name: Build Android
+          caches:
+            - pub-cache
+          script:
+            - export PATH="$PATH:$HOME/.pub-cache/bin"
+            # ENV_PRODUCTION_B64: secured variable, base64 of the production .env.
+            - echo "$ENV_PRODUCTION_B64" | base64 -d > /tmp/env.production
+            - ENV_FILE=/tmp/env.production STRICT=1 make bs
+            - make ci_build_android
+          artifacts:
+            - apps/flutter_base_app/build/app/outputs/bundle/productionRelease/*.aab
+
+definitions:
+  caches:
+    pub-cache: ~/.pub-cache

@@ -1,0 +1,9 @@
+# Quay's own strings: this package's ARB files, not the base app's, which
+# every app built on the base ships. Registered through
+# AppExtensions.localizationsDelegates (examples/demo_app).
+arb-dir: lib/l10n/arb
+template-arb-file: quay_en.arb
+output-localization-file: quay_localizations.dart
+output-dir: lib/l10n/gen
+output-class: QuayLocalizations
+nullable-getter: true

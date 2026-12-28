@@ -1,0 +1,21 @@
+name: core_domain
+description: "Shared domain primitives — entities, enums, route constants. Zero heavy dependencies."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+# Pure Dart on purpose: domain primitives must not depend on Flutter, so
+# they can be shared with non-Flutter code (CLI tools, the mock server,
+# server-side Dart). Only the tests use flutter_test.
+dependencies:
+  equatable: ^2.0.8
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0

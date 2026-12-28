@@ -1,0 +1,19 @@
+name: feature_{{feature_name.snakeCase()}}
+description: "The {{feature_name.pascalCase()}} screen (UI only, no data layer)."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  go_router: ^18.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0

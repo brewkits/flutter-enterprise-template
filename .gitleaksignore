@@ -1,0 +1,19 @@
+# Known test fixtures, not secrets: the public jwt.io sample token ("John Doe")
+# and 'bearer.eyj123456', used by the PII sanitizer and logger tests to check
+# that tokens are redacted. One fingerprint per finding (gitleaks git).
+packages/flutter_base_core/test/logger/log_tree_test.dart:generic-api-key:173
+packages/flutter_base_core/test/logger/log_tree_test.dart:jwt:199
+packages/flutter_base_core/test/logger/log_tree_test.dart:jwt:210
+packages/flutter_base_core/test/logger/pii_sanitizer_test.dart:generic-api-key:10
+packages/flutter_base_core/test/logger/pii_sanitizer_test.dart:jwt:101
+packages/flutter_base_core/test/logger/pii_sanitizer_test.dart:jwt:36
+packages/flutter_base_core/test/utils/log_util_test.dart:generic-api-key:10
+packages/flutter_base_core/test/utils/log_util_test.dart:jwt:36
+packages/core/core_utils/test/log_util_test.dart:generic-api-key:10
+packages/core/core_utils/test/log_util_test.dart:jwt:36
+packages/core/core_utils/test/logger/log_tree_test.dart:generic-api-key:183
+packages/core/core_utils/test/logger/log_tree_test.dart:jwt:209
+packages/core/core_utils/test/logger/log_tree_test.dart:jwt:220
+packages/core/core_utils/test/logger/pii_sanitizer_test.dart:generic-api-key:10
+packages/core/core_utils/test/logger/pii_sanitizer_test.dart:jwt:126
+packages/core/core_utils/test/logger/pii_sanitizer_test.dart:jwt:36

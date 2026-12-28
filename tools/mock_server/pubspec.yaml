@@ -1,0 +1,16 @@
+name: flutter_base_mock_server
+description: >
+  Stateful fake backend (ledger, idempotency, JWT, HMAC verification, chaos
+  controls) used to PROVE the resilience properties of flutter_base. It moves
+  no real money and must never be deployed.
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  crypto: ^3.0.6
+
+dev_dependencies:
+  test: ^1.25.0
+  yaml: ^3.1.2

@@ -1,0 +1,94 @@
+config/core_global.dart: getter appSetting
+config/core_global.dart: getter environment
+config/core_global.dart: library
+config/core_global.dart: setter appSetting
+config/core_global.dart: setter environment
+config/environment.dart: class IEnvironment
+config/environment.dart: enum Flavor
+config/environment.dart: extension FlavorExtension
+config/environment.dart: extension FlavorStringExtension
+config/environment.dart: library
+constants/enum/api_code.dart: class ApiCode
+constants/enum/api_code.dart: library
+constants/enum/app_theme.dart: enum AppTheme
+constants/enum/app_theme.dart: function toAppTheme
+constants/enum/app_theme.dart: library
+constants/enum/image_extension.dart: enum ImageExtension
+constants/enum/image_extension.dart: library
+constants/enum/language.dart: class Language
+constants/enum/language.dart: library
+constants/enum/toast_type.dart: class ToastDuration
+constants/enum/toast_type.dart: enum ToastType
+constants/enum/toast_type.dart: library
+constants/enum/user_type.dart: enum UserType
+constants/enum/user_type.dart: library
+core_domain.dart: class ApiCode
+core_domain.dart: class AppFailure
+core_domain.dart: class AppPageRoute
+core_domain.dart: class AppSetting
+core_domain.dart: class AuthFailure
+core_domain.dart: class BusinessFailure
+core_domain.dart: class CacheFailure
+core_domain.dart: class CoreUser
+core_domain.dart: class Failure
+core_domain.dart: class IFeatureToggleService
+core_domain.dart: class IPerformanceService
+core_domain.dart: class Language
+core_domain.dart: class NetworkFailure
+core_domain.dart: class PerformanceTrace
+core_domain.dart: class QueuedFailure
+core_domain.dart: class Result
+core_domain.dart: class SecurityFailure
+core_domain.dart: class ServerFailure
+core_domain.dart: class SessionSigningKey
+core_domain.dart: class StorageKey
+core_domain.dart: class Success
+core_domain.dart: class ToastDuration
+core_domain.dart: class UnexpectedFailure
+core_domain.dart: enum AppTheme
+core_domain.dart: enum FeatureFlag
+core_domain.dart: enum ImageExtension
+core_domain.dart: enum ToastType
+core_domain.dart: function toAppTheme
+core_domain.dart: library
+domain/app_setting.dart: class AppSetting
+domain/app_setting.dart: library
+domain/core_user.dart: class CoreUser
+domain/core_user.dart: library
+domain/feature_flag.dart: enum FeatureFlag
+domain/feature_flag.dart: library
+domain/session_signing_key.dart: class SessionSigningKey
+domain/session_signing_key.dart: library
+logging/core_log.dart: class CoreLog
+logging/core_log.dart: library
+logging/core_log.dart: typedef CoreLogHandler
+privacy/telemetry_consent.dart: class TelemetryConsent
+privacy/telemetry_consent.dart: enum ConsentChoice
+privacy/telemetry_consent.dart: enum ConsentMode
+privacy/telemetry_consent.dart: enum ConsentPurpose
+privacy/telemetry_consent.dart: library
+result/app_failure.dart: class AppFailure
+result/app_failure.dart: class AuthFailure
+result/app_failure.dart: class BusinessFailure
+result/app_failure.dart: class CacheFailure
+result/app_failure.dart: class NetworkFailure
+result/app_failure.dart: class QueuedFailure
+result/app_failure.dart: class SecurityFailure
+result/app_failure.dart: class ServerFailure
+result/app_failure.dart: class UnexpectedFailure
+result/app_failure.dart: library
+result/result.dart: class Failure
+result/result.dart: class Result
+result/result.dart: class Success
+result/result.dart: library
+router/app_page_route.dart: class AppPageRoute
+router/app_page_route.dart: library
+services/i_app_integrity_service.dart: class IAppIntegrityService
+services/i_app_integrity_service.dart: library
+services/i_feature_toggle_service.dart: class IFeatureToggleService
+services/i_feature_toggle_service.dart: library
+services/i_performance_service.dart: class IPerformanceService
+services/i_performance_service.dart: class PerformanceTrace
+services/i_performance_service.dart: library
+storage/storage_key.dart: class StorageKey
+storage/storage_key.dart: library

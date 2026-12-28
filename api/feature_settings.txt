@@ -1,0 +1,12 @@
+di/settings_di.dart: function initMicroPackage
+di/settings_di.dart: library
+presentation/cubit/settings_cubit.dart: class SettingsCubit
+presentation/cubit/settings_cubit.dart: library
+presentation/cubit/settings_state.dart: class SettingsData
+presentation/cubit/settings_state.dart: library
+presentation/view/settings_page.dart: class SettingsPage
+presentation/view/settings_page.dart: library
+router/settings_routes.dart: class SettingsCubit
+router/settings_routes.dart: class SettingsPage
+router/settings_routes.dart: library
+router/settings_routes.dart: variable settingsRoutes

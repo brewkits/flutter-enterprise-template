@@ -1,0 +1,24 @@
+name: flutter_base_testing
+description: "Fakes for testing an app or feature built on flutter_base: storage, connectivity, REST client, analytics."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  connectivity_plus: ^7.3.1
+  core_domain: any
+  core_network_api: any
+  core_storage_api: any
+  dio: ^5.11.1
+  flutter_base_core: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0

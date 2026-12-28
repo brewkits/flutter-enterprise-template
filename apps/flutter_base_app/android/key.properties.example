@@ -1,0 +1,11 @@
+## Release signing credentials — copy this file to key.properties and fill in real values.
+## key.properties is gitignored; never commit real credentials.
+##
+## How to create a keystore:
+##   keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 \
+##           -validity 10000 -alias release
+##
+storeFile=../release.jks
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=release
+keyPassword=YOUR_KEY_PASSWORD

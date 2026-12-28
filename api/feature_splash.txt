@@ -1,0 +1,6 @@
+di/splash_di.dart: function initMicroPackage
+di/splash_di.dart: library
+presentation/splash_cubit.dart: class SplashCubit
+presentation/splash_cubit.dart: library
+presentation/splash_page.dart: class SplashPage
+presentation/splash_page.dart: library

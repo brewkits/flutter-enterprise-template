@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="15px" viewBox="0 0 15 15" version="1.1">
+    <g id="surface1">
+        <path style="fill:none;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 32 415.466667 L 152 95.466667 L 272 415.466667 " transform="matrix(0.0292969,0,0,0.0292969,0,0)"/>
+        <path style="fill:none;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 230 303.466667 L 74 303.466667 " transform="matrix(0.0292969,0,0,0.0292969,0,0)"/>
+        <path style="fill:none;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 326 239.466667 C 338.133333 210.8 366.933333 191.466667 400 191.466667 C 446 191.466667 480 223.466667 480 271.466667 L 480 415.466667 " transform="matrix(0.0292969,0,0,0.0292969,0,0)"/>
+        <path style="fill:none;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 320 358.533333 C 320 394.533333 346.8 416.533333 380 416.533333 C 434 416.533333 480 389.466667 480 310.533333 L 480 295.466667 C 460 295.466667 422 296.533333 388 300.533333 C 355.2 304.4 320 319.466667 320 358.533333 Z M 320 358.533333 " transform="matrix(0.0292969,0,0,0.0292969,0,0)"/>
+    </g>
+</svg>

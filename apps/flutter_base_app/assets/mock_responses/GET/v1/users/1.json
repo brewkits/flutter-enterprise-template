@@ -1,0 +1,12 @@
+{
+  "data": {
+    "id": 1,
+    "name": "Demo User",
+    "email": "test@example.com",
+    "phone": "0123456789"
+  },
+  "status": {
+    "code": "0",
+    "message": "Success"
+  }
+}

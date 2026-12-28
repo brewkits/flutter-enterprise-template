@@ -1,0 +1,53 @@
+{
+  "@@locale": "en",
+  "title": "Resilience cockpit",
+  "open": "Open the resilience cockpit",
+  "close": "Close",
+  "devOnly": "Non-production builds only, against the mock server.",
+  "presets": "Break something",
+  "resetAll": "Switch all faults off",
+  "active": "Switched on",
+  "noFaults": "No faults switched on",
+  "outbox": "Outbox queue",
+  "outboxEmpty": "Empty: everything was sent",
+  "server": "Server",
+  "unreachable": "Mock server not reachable. The cockpit needs tools/mock_server.",
+  "money": "Money conserved",
+  "moneyOk": "Totals unchanged: no money created or lost.",
+  "moneyBroken": "Totals changed!",
+  "failed": "The mock server did not take it.",
+  "presetLostResponse": "Lose the response after the server committed",
+  "presetDropStream": "Cut the kitchen's order stream",
+  "presetServerErrors": "Server answers 503 three times",
+  "presetSlow": "Server 2 seconds slow",
+  "presetClockSkew": "Server clock 10 minutes off",
+  "presetCorruptOta": "Corrupt the OTA banner (bad checksum)",
+  "presetExpireTokens": "Expire every token",
+  "presetRevokeSessions": "Revoke every session",
+  "presetForceUpdate": "Stop supporting this app version (force update)",
+  "retriesCount": "{n} retries",
+  "@retriesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appliedWhat": "Switched on: {what}",
+  "@appliedWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "statRequests": "Requests",
+  "statIdempotentReplays": "Idempotent replays",
+  "statChaosFailures": "Chaos failures",
+  "statDroppedAfterCommit": "Responses dropped after commit",
+  "statStreamEventsReplayed": "Events replayed on reconnect",
+  "statOpenStreams": "Open SSE streams",
+  "statTxnCount": "Transactions",
+  "statRefreshCalls": "Token refreshes",
+  "statAnalyticsEvents": "Analytics events received"
+}

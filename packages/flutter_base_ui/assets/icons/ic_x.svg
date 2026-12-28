@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="15px" viewBox="0 0 15 15" version="1.1">
+    <g id="surface1">
+        <path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 3.002604 21.321615 L 20.997396 3.320312 " transform="matrix(0.6,0,0,0.6,0.3,0)"/>
+        <path style="fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 3.002604 3.320312 L 20.997396 21.321615 " transform="matrix(0.6,0,0,0.6,0.3,0)"/>
+    </g>
+</svg>

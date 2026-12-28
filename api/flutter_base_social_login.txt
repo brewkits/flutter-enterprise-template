@@ -1,0 +1,5 @@
+flutter_base_social_login.dart: class AppleSocialSignIn
+flutter_base_social_login.dart: class GoogleSocialSignIn
+flutter_base_social_login.dart: class SignInNonce
+flutter_base_social_login.dart: class SocialLoginIntegration
+flutter_base_social_login.dart: library

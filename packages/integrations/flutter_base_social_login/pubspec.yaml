@@ -1,0 +1,30 @@
+name: flutter_base_social_login
+description: "Sign in with Google and Apple for flutter_base: the buttons on the login page, with tokens the backend checks."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  core_global_states: any
+  crypto: ^3.0.6
+  feature_auth_api: any
+  flutter:
+    sdk: flutter
+  flutter_base_core: any
+  flutter_base_runtime: any
+  flutter_svg: ^2.3.0
+  get_it: ^9.3.0
+  google_sign_in: ^7.2.0
+  sign_in_with_apple: ^8.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  google_sign_in_platform_interface: ^3.1.0
+  plugin_platform_interface: ^2.1.8
+  sign_in_with_apple_platform_interface: ^2.0.0
+  very_good_analysis: ^10.1.0

@@ -1,0 +1,14 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Upload dSYM debug symbols to Sentry"
+  lane :upload_sentry_symbols do
+    # Upload dSYMs action for Sentry
+    sentry_upload_dsym(
+      auth_token: ENV["SENTRY_AUTH_TOKEN"],
+      org_slug: ENV["SENTRY_ORG"],
+      project_slug: ENV["SENTRY_PROJECT"],
+      dsym_path: "../build/ios/archive/Runner.xcarchive/dSYMs"
+    )
+  end
+end

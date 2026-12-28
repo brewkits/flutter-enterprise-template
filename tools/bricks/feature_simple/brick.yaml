@@ -1,0 +1,11 @@
+name: feature_simple
+description: Generate a simple UI-only feature (Presentation Layer only) for static screens.
+version: 0.2.0
+environment:
+  mason: ^0.1.0
+vars:
+  feature_name:
+    type: string
+    description: The name of the feature (e.g. about_us)
+    default: my_feature
+    prompt: What is the name of the feature?

@@ -1,0 +1,49 @@
+name: flutter_base_demo_app
+description: "Demo app: the base app plus the example features in examples/packages."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The base app, used as a library: its runFlutterBase() and AppExtensions.
+  flutter_base_runtime: any
+  flutter_base_core: any
+  flutter_base_local_notifications: any
+  core_network_api: any
+
+  # The example features this app adds.
+  feature_cockpit: any
+  feature_kitchen: any
+  feature_partner_demo: any
+  feature_pos: any
+
+  injectable: ^2.5.0
+
+dev_dependencies:
+  crypto: ^3.0.6
+  feature_auth_api: any
+  flutter_base_purchases: any
+  flutter_base_social_login: any
+  flutter_base_ui: any
+  integration_test:
+    sdk: flutter
+  # Started inside the integration test, on the simulator: no host process.
+  flutter_base_mock_server:
+    path: ../../tools/mock_server
+  flutter_base_testing: any
+  feature_home: any
+  get_it: ^9.3.0
+  go_router: ^18.0.2
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+
+flutter:
+  uses-material-design: true

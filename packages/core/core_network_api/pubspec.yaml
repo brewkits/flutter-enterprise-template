@@ -1,0 +1,27 @@
+name: core_network_api
+description: "Network interface contracts — IRestClient, converters, models, BaseRemoteDataSource. Zero Firebase/UI dependencies."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.11.1
+  json_annotation: ^4.9.0
+  core_domain:
+    path: ../core_domain
+  core_error:
+    path: ../core_error
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  json_serializable: ^6.13.1
+  glados: ^1.1.7

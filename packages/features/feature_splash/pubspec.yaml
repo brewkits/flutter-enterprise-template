@@ -1,0 +1,39 @@
+name: feature_splash
+description: "Splash feature for Flutter Base"
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  core_network_api: any
+  
+
+  # Decomposed core packages (declare directly instead of relying on re-exports)
+  core_bloc_base: any
+  core_domain: any
+  core_global_states: any
+
+  # flutter_base_core still needed for: di, log_util, i_navigation_service,
+  # size_extension
+  flutter_base_core: any
+  flutter_base_ui: any
+
+  # Feature specific
+  feature_auth_api: any
+
+  injectable: ^2.5.0
+  flutter_native_splash: ^2.4.7
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  injectable_generator: ^2.9.1
+  mocktail: ^1.0.4
+  bloc_test: ^10.0.0

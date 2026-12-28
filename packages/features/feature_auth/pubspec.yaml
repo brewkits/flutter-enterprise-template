@@ -1,0 +1,53 @@
+name: feature_auth
+description: "Authentication feature for Flutter Base"
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  drift: ^2.32.0
+  uuid: ^4.6.0
+  
+  feature_auth_api: any
+
+  # Decomposed core packages (declare directly instead of relying on re-exports)
+  core_bloc_base: any
+  core_domain: any
+  core_error: any
+  core_global_states: any
+  core_network_api: any
+  core_storage_api: any
+
+  # flutter_base_core still needed for: di, log_util, validators, core_context,
+  # size_extension, device_repository, media
+  flutter_base_core: any
+
+  # Feature specific
+  get_it: ^9.3.0
+  json_annotation: ^4.9.0
+
+  injectable: ^2.5.0
+  dio: ^5.11.1
+  flutter_base_ui: any
+  go_router: ^18.0.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+  build_runner: ^2.14.0
+  freezed: ^3.2.3
+  json_serializable: ^6.13.1
+  mocktail: ^1.0.4
+  bloc_test: ^10.0.0
+  crypto: ^3.0.6
+  drift_dev: ^2.32.0
+  injectable_generator: ^2.9.1
+  flutter_base_testing: any
+  flutter_base_mock_server:
+    path: ../../../tools/mock_server

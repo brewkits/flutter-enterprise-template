@@ -1,0 +1,222 @@
+{
+  "@@locale": "vi",
+  "settings": "Cài đặt",
+  "language": "Ngôn ngữ",
+  "darkMode": "Chế độ tối",
+  "theme": "Giao diện",
+  "english": "Tiếng Anh",
+  "japanese": "Tiếng Nhật",
+  "vietnamese": "Tiếng Việt",
+  "apiUnknowErrorMessage": "Đã xảy ra lỗi không xác định. Vui lòng thử lại sau.",
+  "apiNoNetworkErrorMessage": "Không có kết nối internet. Vui lòng kiểm tra mạng.",
+  "apiTimeoutErrorMessage": "Yêu cầu hết thời gian. Vui lòng thử lại.",
+  "apiInternalServerErrorMessage": "Lỗi máy chủ nội bộ. Vui lòng liên hệ hỗ trợ.",
+  "internalServerError": "Hệ thống đang gặp sự cố. Bạn thử lại sau ít phút nhé.",
+  "serviceUnavailable": "Dịch vụ đang bận. Bạn thử lại sau ít phút nhé.",
+  "unprocessableEntity": "Một số thông tin chưa hợp lệ. Bạn kiểm tra lại rồi thử lại nhé.",
+  "notFound": "Không tìm thấy nội dung bạn cần.",
+  "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+  "unauthorized": "Chưa thực hiện được. Bạn kiểm tra lại thông tin rồi thử lại nhé.",
+  "badRequest": "Không thực hiện được yêu cầu. Bạn kiểm tra lại rồi thử lại nhé.",
+  "sessionExpired": "Phiên làm việc hết hạn. Vui lòng đăng nhập lại.",
+  "networkError": "Không có kết nối mạng. Bạn kiểm tra internet rồi thử lại nhé.",
+  "integrityCheckFailed": "Kiểm tra bảo mật thất bại. Thiết bị có thể đã bị xâm phạm.",
+  "biometricNotSetUp": "Chưa thiết lập đăng nhập sinh trắc học. Vui lòng đăng nhập bằng mật khẩu trước.",
+  "biometricLoginLabel": "Đăng nhập bằng sinh trắc học",
+  "biometricAuthReason": "Vui lòng xác thực để đăng nhập",
+  "dateYear": "Năm",
+  "dateMonth": "Tháng",
+  "dateDay": "Ngày",
+  "relativeToday": "Hôm nay",
+  "relativeYesterday": "Hôm qua",
+  "relativeTomorrow": "Ngày mai",
+  "birthDateSuffix": " ",
+  "ageYearsOld": "{age} tuổi",
+  "weekdayMonday": "Thứ Hai",
+  "weekdayTuesday": "Thứ Ba",
+  "weekdayWednesday": "Thứ Tư",
+  "weekdayThursday": "Thứ Năm",
+  "weekdayFriday": "Thứ Sáu",
+  "weekdaySaturday": "Thứ Bảy",
+  "weekdaySunday": "Chủ Nhật",
+  "storagePermissionDenied": "Quyền truy cập bộ nhớ bị từ chối.",
+  "downloadLinkExpired": "Liên kết tải xuống hết hạn.",
+  "downloadServerError": "Lỗi máy chủ tải xuống.",
+  "downloadInvalidResponse": "Phản hồi không hợp lệ từ máy chủ.",
+  "downloadEmptyFile": "Tệp tải xuống trống.",
+  "downloadTimeout": "Tải xuống quá thời gian.",
+  "downloadNetworkError": "Lỗi mạng khi tải xuống.",
+  "downloadFailed": "Tải xuống thất bại.",
+  "duplicateError": "Mục này đã tồn tại.",
+  "emailAddress": "Địa chỉ Email",
+  "hintEmail": "name@company.com",
+  "pleaseInputValidEmail": "Vui lòng nhập địa chỉ email hợp lệ",
+  "password": "Mật khẩu",
+  "hintPassword": "********",
+  "requiredPassword": "Mật khẩu là bắt buộc",
+  "login": "Đăng nhập",
+  "homePage": "Trang chủ",
+  "homeShortcutsTitle": "LỐI TẮT",
+  "logout": "Đăng xuất",
+  "logoutSubtitle": "Thay đổi chưa gửi được giữ trên máy, và sẽ gửi khi bạn đăng nhập lại.",
+  "others": "Khác",
+  "unknown": "Không xác định",
+  "ok": "OK",
+  "noData": "Không có dữ liệu",
+  "retry": "Thử lại",
+  "confirm": "Xác nhận",
+  "cancel": "Hủy",
+  "search": "Tìm kiếm",
+  "delete": "Xóa",
+  "copy": "Sao chép",
+  "reset": "Đặt lại",
+  "time": "Thời gian",
+  "searchViewText": "Tìm kiếm...",
+  "unarchive_message": "Bỏ lưu trữ",
+  "archive_message": "Lưu trữ",
+  "youCanAttachUpToNumFiles": "Bạn có thể đính kèm tối đa {max} tệp.",
+  "totalSizeAttachExceedMB": "Tổng dung lượng tệp không được vượt quá {mb}MB.",
+  "loading": "Đang tải",
+  "pushNotificationsUnavailable": "Thông báo đẩy có thể không hoạt động. Vui lòng khởi động lại ứng dụng nếu cần.",
+  "moduleLoadFailed": "Không tải được phần này của ứng dụng.",
+  "campaignUnavailable": "Hiện chưa có nội dung chiến dịch.",
+  "conflict": "Dữ liệu vừa được thay đổi ở nơi khác. Bạn tải lại rồi thử lại nhé.",
+  "tooManyRequests": "Bạn thử quá nhiều lần. Chờ một lát rồi thử lại nhé.",
+  "savedWillSync": "Đã lưu. Có mạng lại là tự gửi đi.",
+  "sslPinningFailed": "Không tạo được kết nối an toàn. Bạn cập nhật ứng dụng nhé.",
+  "userNotExisted": "Email hoặc mật khẩu chưa đúng.",
+  "invalidParameters": "Bạn kiểm tra lại thông tin đã nhập nhé.",
+  "emailRequired": "Bạn nhập email nhé.",
+  "passwordRequired": "Bạn nhập mật khẩu nhé.",
+  "biometricLockedOut": "Bạn đã thử quá nhiều lần. Hãy dùng mật khẩu, hoặc thử lại sau nhé.",
+  "biometricEnrollmentChanged": "Vân tay hoặc khuôn mặt trên máy đã thay đổi. Bạn đăng nhập lại bằng mật khẩu nhé.",
+  "biometricFailed": "Xác thực không thành công. Bạn thử lại nhé.",
+  "biometricUnavailable": "Thiết bị này chưa cài đặt sinh trắc học.",
+  "biometricGateLocked": "Xác thực để xem nội dung này",
+  "biometricGateUnlock": "Mở khoá",
+  "passwordTooShort": "Bạn dùng ít nhất 8 ký tự nhé.",
+  "passwordNeedsUppercase": "Bạn thêm ít nhất một chữ hoa nhé.",
+  "passwordNeedsLowercase": "Bạn thêm ít nhất một chữ thường nhé.",
+  "passwordNeedsDigit": "Bạn thêm ít nhất một chữ số nhé.",
+  "fieldRequired": "Bạn điền mục này nhé.",
+  "invalidPhone": "Bạn nhập số điện thoại hợp lệ nhé.",
+  "otpRequired": "Bạn nhập mã vừa được gửi tới bạn nhé.",
+  "invalidOtp": "Mã chỉ gồm chữ số. Bạn kiểm tra rồi thử lại nhé.",
+  "loginTitle": "Chào mừng trở lại",
+  "loginSubtitle": "Đăng nhập vào tài khoản để tiếp tục.",
+  "homeUnreadNotifications": "{count, plural, =0{Không có thông báo chưa đọc} other{{count} thông báo chưa đọc}}",
+  "homeGreetingSubtitle": "Đây là những gì bạn có thể thử hôm nay.",
+  "forceUpdateTitle": "Cần cập nhật",
+  "forceUpdateBody": "Cần phiên bản mới của ứng dụng để tiếp tục. Vui lòng cập nhật để dùng tiếp.",
+  "forceUpdateButton": "Cập nhật ngay",
+  "consentTitle": "Giúp chúng tôi cải thiện ứng dụng",
+  "consentBody": "Nếu bạn cho phép, ứng dụng sẽ gửi số liệu sử dụng và báo cáo lỗi. Các báo cáo này không bao giờ chứa tin nhắn, mật khẩu hay thông tin thanh toán của bạn. Bạn có thể đổi lựa chọn bất cứ lúc nào trong Cài đặt.",
+  "consentAnalytics": "Số liệu sử dụng",
+  "consentAnalyticsDetail": "Màn hình và tính năng nào được dùng, để biết nên cải thiện chỗ nào.",
+  "consentCrashReports": "Báo cáo lỗi",
+  "consentCrashReportsDetail": "Chuyện gì xảy ra khi ứng dụng bị treo hoặc báo lỗi, để sửa cho nhanh.",
+  "consentDecline": "Không cho phép",
+  "consentAllowAll": "Cho phép tất cả",
+  "consentChooseEach": "Chọn từng mục",
+  "consentSave": "Lưu lựa chọn",
+  "privacySection": "Quyền riêng tư",
+  "accountSection": "Tài khoản",
+  "deleteAccount": "Xoá tài khoản",
+  "deleteAccountSubtitle": "Xoá vĩnh viễn tài khoản và dữ liệu của bạn",
+  "biometricSetting": "Đăng nhập bằng sinh trắc học",
+  "biometricSettingSubtitle": "Dùng vân tay hoặc khuôn mặt để đăng nhập và mở ứng dụng",
+  "biometricEnableReason": "Xác nhận là bạn để bật đăng nhập bằng sinh trắc học",
+  "deleteAccountConfirmTitle": "Xoá tài khoản của bạn?",
+  "deleteAccountConfirmBody": "Tài khoản và dữ liệu đi kèm sẽ bị xoá vĩnh viễn, và bạn sẽ bị đăng xuất trên máy này. Không thể hoàn tác.",
+  "deleteAccountFailed": "Chưa xoá được tài khoản. Kiểm tra kết nối rồi thử lại.",
+  "accountDeleted": "Tài khoản của bạn đã được xoá.",
+  "showPassword": "Hiện mật khẩu",
+  "hidePassword": "Ẩn mật khẩu",
+  "continueAsGuest": "Tiếp tục không cần đăng nhập",
+  "orSignInWith": "hoặc",
+  "continueWith": "Tiếp tục với {provider}",
+  "@continueWith": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialLoginRejected": "Đăng nhập không thành công. Hãy thử lại hoặc dùng email và mật khẩu.",
+  "socialAccountExists": "Email này đã có tài khoản. Hãy đăng nhập bằng mật khẩu.",
+  "purchaseFailed": "Giao dịch không thành công.",
+  "storeUnavailable": "Hiện không kết nối được với cửa hàng. Hãy thử lại sau.",
+  "purchasePending": "Đang chờ bạn thanh toán. Gói sẽ bắt đầu khi thanh toán xong.",
+  "purchaseOfAnotherAccount": "Gói này thuộc về tài khoản khác. Hãy đăng nhập tài khoản đó để dùng.",
+  "purchaseBeingConfirmed": "Bạn đã thanh toán. Chúng tôi đang xác nhận, bạn không cần trả lại.",
+  "nothingToRestore": "Không tìm thấy gói nào để khôi phục.",
+  "subscriptionActive": "Gói của bạn đang hoạt động.",
+  "paywallTitle": "Chọn gói",
+  "paywallRenewal": "Gói tự động gia hạn theo giá hiển thị cho đến khi bạn hủy. Bạn có thể hủy bất cứ lúc nào trong cửa hàng ứng dụng.",
+  "paywallSubscribe": "Đăng ký",
+  "paywallRestore": "Khôi phục giao dịch",
+  "paywallManage": "Quản lý gói",
+  "paywallTerms": "Điều khoản sử dụng",
+  "paywallPrivacy": "Chính sách quyền riêng tư",
+  "subscriptionRenewsOn": "Gia hạn ngày {date}",
+  "@subscriptionRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Kết thúc ngày {date}",
+  "@subscriptionEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerDays": "{count, plural, =1{{price}/ngày} other{{price} mỗi {count} ngày}}",
+  "@pricePerDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerWeeks": "{count, plural, =1{{price}/tuần} other{{price} mỗi {count} tuần}}",
+  "@pricePerWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonths": "{count, plural, =1{{price}/tháng} other{{price} mỗi {count} tháng}}",
+  "@pricePerMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerYears": "{count, plural, =1{{price}/năm} other{{price} mỗi {count} năm}}",
+  "@pricePerYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountKeepsSubscription": "Bạn đang có gói trả phí. Xóa tài khoản không hủy gói: hãy hủy trong cửa hàng ứng dụng trước, nếu không bạn vẫn bị tính tiền."
+}

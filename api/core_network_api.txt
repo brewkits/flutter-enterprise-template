@@ -1,0 +1,85 @@
+base_remote_data_source.dart: class BaseRemoteDataSource
+base_remote_data_source.dart: library
+base_remote_data_source.dart: variable kOfflineCacheExtra
+base_repository.dart: class BaseRepository
+base_repository.dart: library
+converter/api_code_converter.dart: class ApiCodeConverter
+converter/api_code_converter.dart: library
+converter/int_or_string_converter.dart: class IntOrStringConverter
+converter/int_or_string_converter.dart: library
+converter/int_or_string_to_string_converter.dart: class IntOrStringToStringConverter
+converter/int_or_string_to_string_converter.dart: library
+converter/string_or_int_converter.dart: class StringOrIntConverter
+converter/string_or_int_converter.dart: library
+converter/user_type_converter.dart: class UserTypeConverter
+converter/user_type_converter.dart: library
+core_network_api.dart: class ApiCodeConverter
+core_network_api.dart: class ApiDataResponse
+core_network_api.dart: class ApiError
+core_network_api.dart: class ApiResponse
+core_network_api.dart: class BaseRemoteDataSource
+core_network_api.dart: class BaseRepository
+core_network_api.dart: class DataErrorEnvelope
+core_network_api.dart: class DownloadUrlRequest
+core_network_api.dart: class FcmTokenResponse
+core_network_api.dart: class IRealtimeChannel
+core_network_api.dart: class IRestClient
+core_network_api.dart: class ITokenRefresher
+core_network_api.dart: class IntOrStringConverter
+core_network_api.dart: class IntOrStringToStringConverter
+core_network_api.dart: class NetworkResponse
+core_network_api.dart: class PaginatedResponse
+core_network_api.dart: class Pagination
+core_network_api.dart: class PlainEnvelope
+core_network_api.dart: class PresignedUrlItem
+core_network_api.dart: class PresignedUrlRequest
+core_network_api.dart: class RealtimeEvent
+core_network_api.dart: class RegisterDeviceRequest
+core_network_api.dart: class ResponseEnvelope
+core_network_api.dart: class SseChannel
+core_network_api.dart: class SseParser
+core_network_api.dart: class StringOrIntConverter
+core_network_api.dart: class TokenPair
+core_network_api.dart: class UserTypeConverter
+core_network_api.dart: enum RealtimeStatus
+core_network_api.dart: library
+core_network_api.dart: variable kOfflineCacheExtra
+core_network_api.dart: variable kSignWithAppKeyExtra
+i_rest_client.dart: class IRestClient
+i_rest_client.dart: library
+i_token_refresher.dart: class ITokenRefresher
+i_token_refresher.dart: class TokenPair
+i_token_refresher.dart: library
+model/api_data_response.dart: class ApiDataResponse
+model/api_data_response.dart: library
+model/api_error.dart: class ApiError
+model/api_error.dart: library
+model/api_response.dart: class ApiResponse
+model/api_response.dart: library
+model/media_request.dart: class DownloadUrlRequest
+model/media_request.dart: class PresignedUrlItem
+model/media_request.dart: class PresignedUrlRequest
+model/media_request.dart: library
+model/network_response.dart: class NetworkResponse
+model/network_response.dart: library
+model/notification_request.dart: class FcmTokenResponse
+model/notification_request.dart: class RegisterDeviceRequest
+model/notification_request.dart: library
+model/paginated_response.dart: class PaginatedResponse
+model/paginated_response.dart: library
+model/pagination.dart: class Pagination
+model/pagination.dart: library
+realtime/i_realtime_channel.dart: class IRealtimeChannel
+realtime/i_realtime_channel.dart: class RealtimeEvent
+realtime/i_realtime_channel.dart: enum RealtimeStatus
+realtime/i_realtime_channel.dart: library
+realtime/sse_channel.dart: class SseChannel
+realtime/sse_channel.dart: library
+realtime/sse_parser.dart: class SseParser
+realtime/sse_parser.dart: library
+request_signing.dart: library
+request_signing.dart: variable kSignWithAppKeyExtra
+response_envelope.dart: class DataErrorEnvelope
+response_envelope.dart: class PlainEnvelope
+response_envelope.dart: class ResponseEnvelope
+response_envelope.dart: library

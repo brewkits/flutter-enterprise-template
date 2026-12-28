@@ -1,0 +1,7 @@
+name: app
+description: An app on flutter_base, changed only through AppExtensions. Used by tools/create_app.dart, which adds the native folders.
+version: 0.1.0
+vars:
+  app_name:
+    type: string
+    description: snake_case app name

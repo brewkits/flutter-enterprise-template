@@ -1,0 +1,25 @@
+name: {{app_name}}
+description: "{{app_name.titleCase()}}, an app on flutter_base."
+version: 0.1.0+1
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  core_domain: any
+  flutter:
+    sdk: flutter
+  flutter_base_core: any
+  flutter_base_runtime: any
+  flutter_base_ui: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,6 @@
+tags:
+  # Starts a second `flutter test` in this package. That one replaces
+  # build/native_assets (the SQLite library) while it starts, so any other
+  # test opening a database at that moment fails.
+  own-process:
+    skip: "needs the package to itself: melos run test:crash"

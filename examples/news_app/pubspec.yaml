@@ -1,0 +1,34 @@
+name: news_app
+description: "A newspaper on the base: sign in with a code, subscribe to read more."
+version: 0.0.1
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  core_bloc_base: any
+  core_domain: any
+  core_error: any
+  core_network_api: any
+  dio: any
+  feature_auth_api: any
+  flutter:
+    sdk: flutter
+  flutter_base_core: any
+  flutter_base_purchases: any
+  flutter_base_runtime: any
+  flutter_base_ui: any
+  go_router: ^18.0.2
+
+dev_dependencies:
+  flutter_base_mock_server:
+    path: ../../tools/mock_server
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,446 @@
+app/app_global_define.dart: getter appSetting
+app/app_global_define.dart: getter environment
+app/app_global_define.dart: getter language
+app/app_global_define.dart: getter languageOrNull
+app/app_global_define.dart: library
+app/app_global_define.dart: setter appSetting
+app/app_global_define.dart: setter environment
+app/app_global_define.dart: variable rootNavigatorKey
+app/app_setting.dart: class AppSetting
+app/app_setting.dart: library
+app/app_status_repository.dart: class AppStatusRepository
+app/app_status_repository.dart: enum AppStatus
+app/app_status_repository.dart: library
+app/authentication_cubit.dart: class AuthenticationCubit
+app/authentication_cubit.dart: library
+app/authentication_state.dart: class AuthenticatedState
+app/authentication_state.dart: class AuthenticationState
+app/authentication_state.dart: class UnAuthenticationState
+app/authentication_state.dart: library
+app/core_context.dart: getter appSetting
+app/core_context.dart: getter environment
+app/core_context.dart: getter language
+app/core_context.dart: getter languageOrNull
+app/core_context.dart: library
+app/core_context.dart: setter appSetting
+app/core_context.dart: setter environment
+app/core_context.dart: variable rootNavigatorKey
+app/core_global.dart: getter appSetting
+app/core_global.dart: getter environment
+app/core_global.dart: library
+app/core_global.dart: setter appSetting
+app/core_global.dart: setter environment
+app/debug_override_screen.dart: class DebugOverrideScreen
+app/debug_override_screen.dart: class DebugTapDetector
+app/debug_override_screen.dart: library
+app/force_update_screen.dart: class ForceUpdateScreen
+app/force_update_screen.dart: library
+app/min_version_checker.dart: class MinVersionChecker
+app/min_version_checker.dart: library
+app/min_version_checker.dart: variable kMinSupportedVersionKey
+constants/enum/api_code.dart: class ApiCode
+constants/enum/api_code.dart: library
+constants/enum/app_theme.dart: enum AppTheme
+constants/enum/app_theme.dart: function toAppTheme
+constants/enum/app_theme.dart: library
+constants/enum/image_extension.dart: enum ImageExtension
+constants/enum/image_extension.dart: library
+constants/enum/language.dart: class Language
+constants/enum/language.dart: library
+constants/enum/toast_type.dart: class ToastDuration
+constants/enum/toast_type.dart: enum ToastType
+constants/enum/toast_type.dart: library
+constants/enum/user_type.dart: enum UserType
+constants/enum/user_type.dart: library
+constants/environment_validator.dart: class EnvironmentValidator
+constants/environment_validator.dart: library
+constants/flavor.dart: class Environment
+constants/flavor.dart: class IEnvironment
+constants/flavor.dart: enum Flavor
+constants/flavor.dart: extension FlavorExtension
+constants/flavor.dart: extension FlavorStringExtension
+constants/flavor.dart: library
+constants/overrideable_environment.dart: class OverrideableEnvironment
+constants/overrideable_environment.dart: library
+di/connectivity_module.dart: class ConnectivityModule
+di/connectivity_module.dart: library
+di/di.dart: function initMicroPackage
+di/di.dart: library
+di/di.dart: variable di
+di/firebase_module.dart: class FirebaseModule
+di/firebase_module.dart: library
+domain/entities/core_user.dart: class CoreUser
+domain/entities/core_user.dart: library
+error/api_exception.dart: class ApiException
+error/api_exception.dart: library
+error/biometric_exception.dart: class BiometricCancelledException
+error/biometric_exception.dart: class BiometricEnrollmentChangedException
+error/biometric_exception.dart: class BiometricException
+error/biometric_exception.dart: class BiometricLockedOutException
+error/biometric_exception.dart: class BiometricUnavailableException
+error/biometric_exception.dart: library
+error/error_message.dart: class ErrorMessage
+error/error_message.dart: enum ErrorUiType
+error/error_message.dart: library
+error/error_text.dart: function errorTextFor
+error/error_text.dart: function textForCode
+error/error_text.dart: library
+error/no_connectivity_exception.dart: class NoConnectivityException
+error/no_connectivity_exception.dart: library
+error/ssl_pinning_exception.dart: class SslPinningException
+error/ssl_pinning_exception.dart: library
+error/unauthorized_exception.dart: class UnauthorizedException
+error/unauthorized_exception.dart: library
+infrastructure/analytics/analytics_taxonomy.dart: class UserProperties
+infrastructure/analytics/analytics_taxonomy.dart: enum AnalyticsEvent
+infrastructure/analytics/analytics_taxonomy.dart: library
+infrastructure/analytics/i_analytics_service.dart: class IAnalyticsService
+infrastructure/analytics/i_analytics_service.dart: class NoopAnalyticsService
+infrastructure/analytics/i_analytics_service.dart: library
+infrastructure/media/media.dart: class Media
+infrastructure/media/media.dart: library
+infrastructure/media/media_api_constants.dart: class MediaApiConstants
+infrastructure/media/media_api_constants.dart: library
+infrastructure/media/media_remote_data_source.dart: class MediaRemoteDataSource
+infrastructure/media/media_remote_data_source.dart: library
+infrastructure/media/media_repository.dart: class MediaRepository
+infrastructure/media/media_repository.dart: class MediaRepositoryImpl
+infrastructure/media/media_repository.dart: library
+infrastructure/notification/device_remote_data_source.dart: class DeviceRemoteDataSource
+infrastructure/notification/device_remote_data_source.dart: library
+infrastructure/notification/device_repository.dart: class DeviceRepository
+infrastructure/notification/device_repository.dart: class DeviceRepositoryImpl
+infrastructure/notification/device_repository.dart: library
+infrastructure/notification/fcm_token_response.dart: class FcmTokenResponse
+infrastructure/notification/fcm_token_response.dart: library
+infrastructure/notification/notification_api_constants.dart: class NotificationApiConstants
+infrastructure/notification/notification_api_constants.dart: library
+infrastructure/performance/noop_performance_service.dart: class NoopPerformanceService
+infrastructure/performance/noop_performance_service.dart: library
+infrastructure/performance/rum_navigator_observer.dart: class RumNavigatorObserver
+infrastructure/performance/rum_navigator_observer.dart: library
+infrastructure/performance/rum_service.dart: class RumService
+infrastructure/performance/rum_service.dart: library
+infrastructure/performance/user_breadcrumb.dart: class UserBreadcrumb
+infrastructure/performance/user_breadcrumb.dart: library
+l10n/localizations.dart: class AppLocalizations
+l10n/localizations.dart: function lookupAppLocalizations
+l10n/localizations.dart: library
+l10n/localizations_en.dart: class AppLocalizationsEn
+l10n/localizations_en.dart: library
+l10n/localizations_ja.dart: class AppLocalizationsJa
+l10n/localizations_ja.dart: library
+l10n/localizations_vi.dart: class AppLocalizationsVi
+l10n/localizations_vi.dart: library
+logger/debug_log_tree.dart: class DebugLogTree
+logger/debug_log_tree.dart: library
+logger/log_level.dart: enum LogLevel
+logger/log_level.dart: library
+logger/log_tree.dart: class LogContextTree
+logger/log_tree.dart: class LogTree
+logger/log_tree.dart: library
+logger/pii_redacting_tree.dart: class PiiRedactingTree
+logger/pii_redacting_tree.dart: library
+logger/pii_sanitizer.dart: class PiiSanitizer
+logger/pii_sanitizer.dart: library
+logger/sanitized_logger.dart: class SanitizedLogger
+logger/sanitized_logger.dart: library
+network/api_constants.dart: class ApiConstants
+network/api_constants.dart: library
+network/app_setting_remote_data_source.dart: class AppSettingRemoteDataSource
+network/app_setting_remote_data_source.dart: library
+network/background_sync_scheduler.dart: class BackgroundSyncScheduler
+network/background_sync_scheduler.dart: library
+network/base_remote_data_source.dart: class BaseRemoteDataSource
+network/base_remote_data_source.dart: library
+network/base_remote_data_source.dart: variable kOfflineCacheExtra
+network/base_repository.dart: class BaseRepository
+network/base_repository.dart: library
+network/certificate_pin.dart: class CertificatePin
+network/certificate_pin.dart: library
+network/common_repository.dart: class CommonRepository
+network/common_repository.dart: class CommonRepositoryImpl
+network/common_repository.dart: library
+network/converter/api_code_converter.dart: class ApiCodeConverter
+network/converter/api_code_converter.dart: library
+network/converter/date_time_converter.dart: class DateTimeConverter
+network/converter/date_time_converter.dart: library
+network/converter/int_or_string_converter.dart: class IntOrStringConverter
+network/converter/int_or_string_converter.dart: library
+network/converter/int_or_string_to_string_converter.dart: class IntOrStringToStringConverter
+network/converter/int_or_string_to_string_converter.dart: library
+network/converter/string_or_int_converter.dart: class StringOrIntConverter
+network/converter/string_or_int_converter.dart: library
+network/converter/user_type_converter.dart: class UserTypeConverter
+network/converter/user_type_converter.dart: library
+network/i_token_refresher.dart: class ITokenRefresher
+network/i_token_refresher.dart: class TokenPair
+network/i_token_refresher.dart: library
+network/interceptor/api_host.dart: function isApiHostRequest
+network/interceptor/api_host.dart: library
+network/interceptor/base_interceptor.dart: class BaseInterceptor
+network/interceptor/base_interceptor.dart: library
+network/interceptor/circuit_breaker_interceptor.dart: class CircuitBreakerInterceptor
+network/interceptor/circuit_breaker_interceptor.dart: enum CircuitState
+network/interceptor/circuit_breaker_interceptor.dart: library
+network/interceptor/connectivity_interceptor.dart: class ConnectivityInterceptor
+network/interceptor/connectivity_interceptor.dart: library
+network/interceptor/dedup_interceptor.dart: class DedupInterceptor
+network/interceptor/dedup_interceptor.dart: library
+network/interceptor/dio_2_curl_interceptor.dart: class Dio2CurlInterceptor
+network/interceptor/dio_2_curl_interceptor.dart: extension Curl
+network/interceptor/dio_2_curl_interceptor.dart: function cURLRepresentation
+network/interceptor/dio_2_curl_interceptor.dart: function dio2Curl
+network/interceptor/dio_2_curl_interceptor.dart: function extractFormData
+network/interceptor/dio_2_curl_interceptor.dart: function extractFormUrlEncoded
+network/interceptor/dio_2_curl_interceptor.dart: library
+network/interceptor/header_interceptor.dart: class HeaderInterceptor
+network/interceptor/header_interceptor.dart: library
+network/interceptor/hmac_interceptor.dart: class HmacInterceptor
+network/interceptor/hmac_interceptor.dart: library
+network/interceptor/idempotency_interceptor.dart: class IdempotencyInterceptor
+network/interceptor/idempotency_interceptor.dart: library
+network/interceptor/mock_interceptor.dart: class MockInterceptor
+network/interceptor/mock_interceptor.dart: library
+network/interceptor/offline_cache_interceptor.dart: class OfflineCacheInterceptor
+network/interceptor/offline_cache_interceptor.dart: library
+network/interceptor/offline_write_interceptor.dart: class OfflineWriteInterceptor
+network/interceptor/offline_write_interceptor.dart: library
+network/interceptor/refresh_token_interceptor.dart: class RefreshTokenInterceptor
+network/interceptor/refresh_token_interceptor.dart: library
+network/interceptor/replayable_body.dart: function makeBodyReplayable
+network/interceptor/replayable_body.dart: library
+network/interceptor/retry_interceptor.dart: class RetryInterceptor
+network/interceptor/retry_interceptor.dart: library
+network/interceptor/session_guard.dart: class SessionChangedException
+network/interceptor/session_guard.dart: class SessionGuard
+network/interceptor/session_guard.dart: library
+network/interceptor/upgrade_required_interceptor.dart: class UpgradeRequiredInterceptor
+network/interceptor/upgrade_required_interceptor.dart: library
+network/model/api_data_response.dart: class ApiDataResponse
+network/model/api_data_response.dart: library
+network/model/api_error.dart: class ApiError
+network/model/api_error.dart: library
+network/model/api_response.dart: class ApiResponse
+network/model/api_response.dart: library
+network/model/media_request.dart: class DownloadUrlRequest
+network/model/media_request.dart: class PresignedUrlItem
+network/model/media_request.dart: class PresignedUrlRequest
+network/model/media_request.dart: library
+network/model/network_response.dart: class NetworkResponse
+network/model/network_response.dart: library
+network/model/notification_request.dart: class FcmTokenResponse
+network/model/notification_request.dart: class RegisterDeviceRequest
+network/model/notification_request.dart: library
+network/model/paginated_response.dart: class PaginatedResponse
+network/model/paginated_response.dart: library
+network/model/pagination.dart: class Pagination
+network/model/pagination.dart: library
+network/network_bound_resource.dart: function networkBoundResource
+network/network_bound_resource.dart: library
+network/ota/module_registry_service.dart: class IModuleRegistryService
+network/ota/module_registry_service.dart: class ModuleMetadata
+network/ota/module_registry_service.dart: class ModuleRegistryServiceImpl
+network/ota/module_registry_service.dart: class OtaModuleWrapper
+network/ota/module_registry_service.dart: class SduiWidgetFactoryDelegate
+network/ota/module_registry_service.dart: library
+network/outbox_account.dart: class OutboxAccount
+network/outbox_account.dart: library
+network/outbox_monitor.dart: class OutboxDeadLetterItem
+network/outbox_monitor.dart: class OutboxMonitor
+network/outbox_monitor.dart: library
+network/outbox_notice.dart: class IOutboxNoticeSink
+network/outbox_notice.dart: class LogOutboxNoticeSink
+network/outbox_notice.dart: class OutboxNotice
+network/outbox_notice.dart: library
+network/outbox_sync_worker.dart: class OutboxSyncWorker
+network/outbox_sync_worker.dart: library
+network/pin_updater_service.dart: class PinUpdaterService
+network/pin_updater_service.dart: library
+network/pinned_http_client_adapter.dart: class PinnedHttpClientAdapter
+network/pinned_http_client_adapter.dart: library
+network/pinning_store.dart: class PinningStore
+network/pinning_store.dart: library
+network/resilience/rate_limiter.dart: class RateLimiter
+network/resilience/rate_limiter.dart: library
+network/rest_client.dart: class RestClient
+network/rest_client.dart: class RestClientConfig
+network/rest_client.dart: library
+network/session_repository.dart: class SessionRepository
+network/session_repository.dart: enum AuthenticationStatus
+network/session_repository.dart: library
+network/ssl_config.dart: class SslConfig
+network/ssl_config.dart: library
+network/token_cache.dart: class TokenCache
+network/token_cache.dart: library
+network/token_refresh_lease.dart: class TokenRefreshLease
+network/token_refresh_lease.dart: library
+observer/app_bloc_observer.dart: class AppBlocObserver
+observer/app_bloc_observer.dart: library
+presentation/base/base_bloc.dart: class BaseBloc
+presentation/base/base_bloc.dart: library
+presentation/base/base_cubit.dart: class BaseCubit
+presentation/base/base_cubit.dart: library
+presentation/base/base_state.dart: class DataState
+presentation/base/base_state.dart: library
+presentation/base/bloc_relay.dart: class BaseEffect
+presentation/base/bloc_relay.dart: class NavigationEffect
+presentation/base/bloc_relay.dart: class PopEffect
+presentation/base/bloc_relay.dart: class SessionExpiredEffect
+presentation/base/bloc_relay.dart: class ShowDialogEffect
+presentation/base/bloc_relay.dart: class ShowToastEffect
+presentation/base/bloc_relay.dart: library
+presentation/base/bloc_relay.dart: mixin EffectRelay
+presentation/base/handle_error_ext.dart: library
+presentation/base/handle_error_ext.dart: mixin RequestDataAndHandleErrorExtension
+presentation/global_states/authentication_cubit.dart: class AuthenticationCubit
+presentation/global_states/authentication_cubit.dart: library
+presentation/global_states/authentication_state.dart: class AuthenticatedState
+presentation/global_states/authentication_state.dart: class AuthenticationState
+presentation/global_states/authentication_state.dart: class UnAuthenticationState
+presentation/global_states/authentication_state.dart: library
+presentation/global_states/language_cubit.dart: class LanguageCubit
+presentation/global_states/language_cubit.dart: library
+presentation/global_states/theme_cubit.dart: class ThemeCubit
+presentation/global_states/theme_cubit.dart: library
+presentation/sdui/sdui_builder.dart: class SduiBuilder
+presentation/sdui/sdui_builder.dart: library
+presentation/sdui/sdui_link_policy.dart: class SduiLinkPolicy
+presentation/sdui/sdui_link_policy.dart: library
+presentation/sdui/sdui_widget_factory.dart: class SduiWidgetFactory
+presentation/sdui/sdui_widget_factory.dart: library
+presentation/sdui/sdui_widget_type.dart: enum SduiWidgetType
+presentation/sdui/sdui_widget_type.dart: library
+router/app_page_route.dart: class AppPageRoute
+router/app_page_route.dart: library
+router/i_navigation_service.dart: class INavigationService
+router/i_navigation_service.dart: library
+services/analytics_service.dart: class AnalyticsService
+services/analytics_service.dart: library
+services/app_link_handler.dart: class AppLinkHandler
+services/app_link_handler.dart: function deepLinkRouteStream
+services/app_link_handler.dart: function toRouteLocation
+services/app_link_handler.dart: library
+services/biometric_service_impl.dart: class BiometricServiceImpl
+services/biometric_service_impl.dart: library
+services/biometric_vault.dart: class BiometricVault
+services/biometric_vault.dart: class SecureStorageBiometricVault
+services/biometric_vault.dart: library
+services/deep_link_policy.dart: class DeepLinkPolicy
+services/deep_link_policy.dart: library
+services/experiment_service.dart: class ExperimentService
+services/experiment_service.dart: library
+services/feature_toggle_service.dart: class FeatureFlagOverrides
+services/feature_toggle_service.dart: class LocalFeatureToggleService
+services/feature_toggle_service.dart: library
+services/feature_toggle_service.dart: variable featureToggleDefaults
+services/i_biometric_service.dart: class BiometricEnrollment
+services/i_biometric_service.dart: class IBiometricService
+services/i_biometric_service.dart: library
+services/no_device_checks_integrity_service.dart: class NoDeviceChecksIntegrityService
+services/no_device_checks_integrity_service.dart: library
+services/push_notification_service.dart: class IPushNotificationService
+services/push_notification_service.dart: class NoopPushNotificationService
+services/push_notification_service.dart: class PushPayload
+services/push_notification_service.dart: library
+services/validation_service.dart: class ValidationResult
+services/validation_service.dart: class ValidationService
+services/validation_service.dart: library
+storage/database/app_database.dart: class DatabaseEncryptionUnavailableException
+storage/database/app_database.dart: class LocalDatabase
+storage/database/app_database.dart: function applyDatabaseKey
+storage/database/app_database.dart: function openEncryptedConnection
+storage/database/app_database.dart: function openFeatureDatabase
+storage/database/app_database.dart: function sqlite3mcVersion
+storage/database/app_database.dart: function upgradeAtomically
+storage/database/app_database.dart: library
+storage/database/daos/api_cache_dao.dart: class ApiCacheDao
+storage/database/daos/api_cache_dao.dart: function isCacheEntryExpired
+storage/database/daos/api_cache_dao.dart: library
+storage/database/daos/outbox_dao.dart: class OutboxDao
+storage/database/daos/outbox_dao.dart: library
+storage/database/database_key_provider.dart: class DatabaseKeyProvider
+storage/database/database_key_provider.dart: library
+storage/database/tables/api_cache_entries.dart: class ApiCacheEntries
+storage/database/tables/api_cache_entries.dart: library
+storage/database/tables/isolate_leases.dart: class IsolateLeases
+storage/database/tables/isolate_leases.dart: library
+storage/database/tables/outbox_items.dart: class OutboxItems
+storage/database/tables/outbox_items.dart: library
+storage/database/tables/users.dart: class Users
+storage/database/tables/users.dart: library
+storage/local_storage/install_marker.dart: class InstallMarker
+storage/local_storage/install_marker.dart: library
+storage/local_storage/local_storage.dart: class LocalStorage
+storage/local_storage/local_storage.dart: library
+storage/local_storage/secure_storage.dart: class SecureStorage
+storage/local_storage/secure_storage.dart: library
+storage/local_storage/storage_key.dart: class StorageKey
+storage/local_storage/storage_key.dart: library
+telemetry/event_loop_watchdog.dart: class EventLoopWatchdog
+telemetry/event_loop_watchdog.dart: library
+telemetry/leak_tracker.dart: class LeakTracker
+telemetry/leak_tracker.dart: library
+telemetry/slow_intent_monitor.dart: class SlowIntentMonitor
+telemetry/slow_intent_monitor.dart: library
+telemetry/state_size_reporter.dart: class StateSizeReporter
+telemetry/state_size_reporter.dart: library
+utils/asymmetric_verifier.dart: class AsymmetricSignatureVerifier
+utils/asymmetric_verifier.dart: library
+utils/constant.dart: class Constant
+utils/constant.dart: library
+utils/count_down_timer.dart: class CountDownTimer
+utils/count_down_timer.dart: library
+utils/date_time_utils.dart: class DateTimeUtils
+utils/date_time_utils.dart: class LocalizedDateTimeUtils
+utils/date_time_utils.dart: extension BuildContextDateTimeExtension
+utils/date_time_utils.dart: extension StringToDateTimeExtension
+utils/date_time_utils.dart: library
+utils/device_util.dart: class DeviceUtil
+utils/device_util.dart: function parseBuildNumber
+utils/device_util.dart: library
+utils/download_controller.dart: class DownloadController
+utils/download_controller.dart: class DownloadResult
+utils/download_controller.dart: enum DownloadErrorType
+utils/download_controller.dart: library
+utils/extension/list_extension.dart: extension ListExtension
+utils/extension/list_extension.dart: library
+utils/extension/loading_extension.dart: library
+utils/extension/loading_extension.dart: mixin LoadingExtension
+utils/extension/size_extension.dart: extension ScreenExtension
+utils/extension/size_extension.dart: library
+utils/i_toast_service.dart: class IToastService
+utils/i_toast_service.dart: enum ToastGravityWrapper
+utils/i_toast_service.dart: enum ToastLength
+utils/i_toast_service.dart: library
+utils/image_cache_manager.dart: class ImageCacheManager
+utils/image_cache_manager.dart: library
+utils/jwt_utils.dart: class JwtUtils
+utils/jwt_utils.dart: library
+utils/log_util.dart: class Log
+utils/log_util.dart: class LogSink
+utils/log_util.dart: library
+utils/mixins/auto_dispose_mixin.dart: library
+utils/mixins/auto_dispose_mixin.dart: mixin AutoDisposeMixin
+utils/mixins/cubit_auto_dispose_mixin.dart: library
+utils/mixins/cubit_auto_dispose_mixin.dart: mixin CubitAutoDisposeMixin
+utils/mixins/persistence_mixin.dart: library
+utils/mixins/persistence_mixin.dart: mixin PersistenceMixin
+utils/phone_util.dart: function makePhoneCall
+utils/phone_util.dart: library
+utils/random_util.dart: class RandomUtil
+utils/random_util.dart: library
+utils/request_permission.dart: function requestAttPermission
+utils/request_permission.dart: function requestStoragePermission
+utils/request_permission.dart: library
+utils/screen_protector.dart: class ScreenProtector
+utils/screen_protector.dart: library
+utils/tti_tracker.dart: class TtiTracker
+utils/tti_tracker.dart: library
+utils/type_extension.dart: extension StringToNumberExtension
+utils/type_extension.dart: library
+utils/url_launcher.dart: function openUrl
+utils/url_launcher.dart: library
+utils/url_launcher.dart: variable defaultUrlSchemes
+utils/validators.dart: class Validators
+utils/validators.dart: library

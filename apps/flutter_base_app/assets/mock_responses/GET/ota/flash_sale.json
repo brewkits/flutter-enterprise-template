@@ -1,0 +1,90 @@
+{
+  "type": "scroll",
+  "props": {
+    "children": [
+      {
+        "type": "container",
+        "props": {
+          "padding": 16,
+          "child": {
+            "type": "column",
+            "props": {
+              "crossAxisAlignment": "start",
+              "children": [
+                {
+                  "type": "image",
+                  "props": {
+                    "url": "https://picsum.photos/seed/flash/600/300",
+                    "height": 200,
+                    "fit": "cover",
+                    "borderRadius": 12
+                  }
+                },
+                {
+                  "type": "sized_box",
+                  "props": { "height": 16 }
+                },
+                {
+                  "type": "text",
+                  "props": {
+                    "text": "⚡ FLASH SALE 2026 ⚡",
+                    "style": "headlineMedium",
+                    "color": "#E94560"
+                  }
+                },
+                {
+                  "type": "text",
+                  "props": {
+                    "text": "Only for today: 50% OFF on all Enterprise Features!",
+                    "style": "bodyLarge"
+                  }
+                },
+                {
+                  "type": "sized_box",
+                  "props": { "height": 24 }
+                },
+                {
+                  "type": "card",
+                  "props": {
+                    "padding": 16,
+                    "child": {
+                      "type": "column",
+                      "props": {
+                        "children": [
+                          {
+                            "type": "text",
+                            "props": {
+                              "text": "Limited Time Offer",
+                              "style": "titleMedium"
+                            }
+                          },
+                          {
+                            "type": "sized_box",
+                            "props": { "height": 8 }
+                          },
+                          {
+                            "type": "primary_button",
+                            "props": {
+                              "text": "CLAIM DISCOUNT NOW",
+                              "action": {
+                                "type": "toast",
+                                "props": {
+                                  "message": "Coupon claimed! Check your email.",
+                                  "type": "success"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

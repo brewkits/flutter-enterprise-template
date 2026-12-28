@@ -1,0 +1,19 @@
+name: core_error
+description: "Typed exception hierarchy for the app. Depends only on equatable and core_domain."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.8
+  core_domain:
+    path: ../core_domain
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.1.0

@@ -1,0 +1,23 @@
+name: flutter_base_local_notifications
+description: "Local notifications for flutter_base without Firebase: outbox delivery notices, their taps (deep links) and the notification permission."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_base_core: any
+  flutter_base_runtime: any
+  flutter_local_notifications: ^22.3.1
+  get_it: ^9.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^10.1.0

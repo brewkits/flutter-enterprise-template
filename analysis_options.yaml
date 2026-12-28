@@ -1,0 +1,82 @@
+# Analysis options for flutter_base
+# Uses very_good_analysis for enterprise-grade static analysis.
+# See: https://pub.dev/packages/very_good_analysis
+
+include: package:very_good_analysis/analysis_options.yaml
+
+# Architecture rules (see packages/flutter_base_lints). The analysis server
+# runs this plugin for every package in the workspace.
+plugins:
+  flutter_base_lints:
+    path: packages/flutter_base_lints
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+    strict-inference: false
+  exclude:
+    - 'tools/bricks/**'     # Exclude mason brick templates (mustache tags)
+    - '**.g.dart'           # Exclude json_serializable generated files
+    - '**.freezed.dart'     # Exclude freezed generated files
+    - '**.mocks.dart'       # Exclude mockito generated files
+    - '**.gr.dart'          # Exclude auto_route generated files
+    - 'build/**'            # Exclude build directory
+    - 'lib/generated/**'    # Exclude generated directory if exists
+    - 'lib/l10n/**'         # Exclude generated localization files
+
+linter:
+  rules:
+    # ─── Disabled rules (pragmatic exceptions for this project) ───────────
+    # public_member_api_docs is OFF: this is an app, not a published SDK.
+    # Very-good-analysis enables it by default; it's useful for packages on
+    # pub.dev but adds ~300 info-level noise entries for internal code with no
+    # documentation value. Re-enable only when extracting packages for pub.dev.
+    public_member_api_docs: false
+    lines_longer_than_80_chars: false      # Team standard is 120 chars
+    prefer_double_quotes: false            # Dart convention: single quotes preferred
+    use_decorated_box: false               # Not always practical for fast UI iteration
+    avoid_classes_with_only_static_members: false  # AppConstants pattern is valid here
+
+    # Disable overly pedantic rules that create noise
+    discarded_futures: false
+    comment_references: false
+    sort_pub_dependencies: false
+    avoid_positional_boolean_parameters: false
+    no_default_cases: false
+    use_setters_to_change_properties: false
+    matching_super_parameters: false
+    one_member_abstracts: false
+    use_string_buffers: false
+    join_return_with_assignment: false
+    cascade_invocations: false
+    unnecessary_underscores: false
+    prefer_foreach: false
+    avoid_multiple_declarations_per_line: false
+    remove_deprecations_in_breaking_versions: false
+    flutter_style_todos: false
+    parameter_assignments: false
+    unreachable_from_main: false
+    library_private_types_in_public_api: false
+    document_ignores: false
+    avoid_catching_errors: false
+    unnecessary_ignore: false
+    use_raw_strings: false
+    depend_on_referenced_packages: false
+    directives_ordering: false
+    unawaited_futures: false
+    deprecated_member_use_from_same_package: false
+
+    # ─── Enabled rules (above very_good_analysis defaults) ────────────────
+    avoid_print: true                      # Force Log.d() / Log.e() usage
+    avoid_dynamic_calls: true             # Strengthen type safety
+    prefer_const_constructors: true        # Perf: compile-time constants
+    prefer_const_literals_to_create_immutables: true
+    sort_constructors_first: true          # Constructor always at top of class
+
+    # ─── Phase 4: Performance Hardening rules ─────────────────────────────
+    use_build_context_synchronously: true  # Prevent async context leaks after await
+    sized_box_for_whitespace: true         # SizedBox over empty Container (lighter RO)
+    avoid_unnecessary_containers: true     # Remove no-op Container wrappers
+    use_colored_box: true                  # ColoredBox over Container(color:) — skips BoxDecoration
+

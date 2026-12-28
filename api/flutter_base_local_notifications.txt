@@ -1,0 +1,5 @@
+flutter_base_local_notifications.dart: class LocalNoticeSink
+flutter_base_local_notifications.dart: class LocalNotifications
+flutter_base_local_notifications.dart: class LocalNotificationsIntegration
+flutter_base_local_notifications.dart: class LocalPushNotificationService
+flutter_base_local_notifications.dart: library

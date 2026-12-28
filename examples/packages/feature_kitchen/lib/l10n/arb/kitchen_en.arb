@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "title": "Kitchen",
+  "live": "Live",
+  "connecting": "Connecting",
+  "reconnecting": "Connection lost, reconnecting",
+  "failed": "The server refused the order stream",
+  "paused": "Paused",
+  "retry": "Retry",
+  "loadFailed": "Could not load orders. The board reloads once online.",
+  "empty": "No orders",
+  "paid": "Paid",
+  "unpaid": "Unpaid",
+  "sendingNow": "Sending",
+  "moveRefused": "Another device moved this order first. Board updated.",
+  "moveFailed": "Could not move the order. Try again.",
+  "columnAccepted": "New",
+  "columnPreparing": "Making",
+  "columnReady": "Ready",
+  "columnCollected": "Collected",
+  "actionAccepted": "Start",
+  "actionPreparing": "Done",
+  "actionReady": "Handed over",
+  "waitingCount": "{n} moves waiting to send",
+  "@waitingCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stallLetter": "Stall {letter}",
+  "@stallLetter": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  }
+}

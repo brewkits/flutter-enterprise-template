@@ -1,0 +1,14 @@
+[
+  {
+    "name": "flash_sale",
+    "version": "1.0.0",
+    "sdui_url": "ota/flash_sale",
+    "checksum": "mock_sum_123"
+  },
+  {
+    "name": "summer_sale",
+    "version": "2026.4.28_049",
+    "sdui_url": "ota/summer_sale",
+    "checksum": "b645d12dabdce1e2ce3df00fef6e171333602240eabc693950d7725dbb53530b"
+  }
+]

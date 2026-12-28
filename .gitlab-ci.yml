@@ -1,0 +1,110 @@
+image: ghcr.io/cirruslabs/flutter:3.44.9
+
+variables:
+  # GitLab specific variables for Flutter
+  PUB_CACHE: "$CI_PROJECT_DIR/.pub-cache"
+  FLUTTER_OPTS: "--no-analytics"
+
+cache:
+  paths:
+    - .pub-cache/
+    - build/
+
+stages:
+  - analyze
+  - test
+  - build_android
+  - build_ios
+
+before_script:
+  - export PATH="$PATH:$PUB_CACHE/bin"
+  - dart pub global activate melos 7.5.1
+  - bash tools/setup_env.sh
+  - bash tools/setup_firebase_config.sh
+  - melos run ci:setup
+
+# ── Stage: Analyze & Architecture Gates ────────────────────────────────────
+analyze_and_gates:
+  stage: analyze
+  script:
+    # 1. Static Analysis
+    - melos run analyze
+    # 2. Architecture Enforcement (No cross-feature imports, correct DI)
+    - melos run check:architecture
+    # 3. Security Gate (malformed SSL fingerprints; none is a warning here)
+    - melos run check:ssl
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ── Stage: Testing ─────────────────────────────────────────────────────────
+test_all:
+  stage: test
+  script:
+    - melos run ci:test
+    - melos run check:coverage
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ── Stage: Build Android ───────────────────────────────────────────────────
+build_android_prod:
+  stage: build_android
+  # The environment is compiled in by code generation, so a production job must
+  # have it before `ci:setup`: generated code is not rebuilt when only the .env
+  # changes. ENV_PRODUCTION is a File variable: its value is a path.
+  before_script:
+    - export PATH="$PATH:$PUB_CACHE/bin"
+    - dart pub global activate melos 7.5.1
+    - test -s "$ENV_PRODUCTION" || { echo "ENV_PRODUCTION is not set"; exit 1; }
+    - ENV_FILE="$ENV_PRODUCTION" bash tools/setup_env.sh
+    - STRICT=1 bash tools/setup_firebase_config.sh
+    - melos run ci:setup
+  script:
+    - dart run tools/check_build_env.dart --flavor production
+    - dart run tools/check_ssl_config.dart --release
+    - bash tools/setup_android_signing.sh
+    - cd apps/flutter_base_app
+    # Build
+    - flutter build appbundle --flavor production -t lib/main.dart --release --obfuscate --split-debug-info=build/app/outputs/symbols --build-number=$CI_PIPELINE_IID
+    # Performance Gate: Check Bundle Size
+    - cd ../../
+    - ./tools/check_bundle_size.sh 32
+  artifacts:
+    paths:
+      - apps/flutter_base_app/build/app/outputs/bundle/productionRelease/*.aab
+    expire_in: 7 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG
+
+# ── Stage: Build iOS (Fallback/Mac Runner required) ───────────────────────
+build_ios_prod:
+  stage: build_ios
+  tags:
+    - macos
+  # The environment is compiled in by code generation, so a production job must
+  # have it before `ci:setup`: generated code is not rebuilt when only the .env
+  # changes. ENV_PRODUCTION is a File variable: its value is a path.
+  before_script:
+    - export PATH="$PATH:$PUB_CACHE/bin"
+    - dart pub global activate melos 7.5.1
+    - test -s "$ENV_PRODUCTION" || { echo "ENV_PRODUCTION is not set"; exit 1; }
+    - ENV_FILE="$ENV_PRODUCTION" bash tools/setup_env.sh
+    - STRICT=1 REQUIRE_IOS=1 bash tools/setup_firebase_config.sh
+    - melos run ci:setup
+  script:
+    - dart run tools/check_build_env.dart --flavor production
+    - dart run tools/check_ssl_config.dart --release
+    - bash tools/setup_ios_signing.sh
+    - cd apps/flutter_base_app
+    - flutter build ipa --flavor production -t lib/main.dart --release --obfuscate --split-debug-info=build/ios/outputs/symbols --build-number=$CI_PIPELINE_IID
+  after_script:
+    - bash tools/setup_ios_signing.sh --remove
+  artifacts:
+    paths:
+      - apps/flutter_base_app/build/ios/ipa/*.ipa
+    expire_in: 7 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG

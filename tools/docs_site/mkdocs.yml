@@ -1,0 +1,73 @@
+# Built by build.py, which copies the pages listed there next to this file's
+# copy. Do not run mkdocs on doc/ directly: not every page there is public.
+site_name: flutter_base
+site_description: A Flutter base for apps that must keep working offline, stay signed in, and not lose a payment.
+# Material for MkDocs gets fixes until May 2027; Zensical, by the same team,
+# reads this file and is where to go after that.
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+
+theme:
+  name: material
+  # No fonts from Google: the site sends its readers to nobody else.
+  font: false
+  icon:
+    logo: material/layers-triple
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      toggle: {icon: material/weather-night, name: Dark}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      toggle: {icon: material/weather-sunny, name: Light}
+  features: [navigation.sections, navigation.footer, navigation.top, content.code.copy, search.highlight]
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav: {omitted_files: warn, not_found: warn, absolute_links: warn}
+  links: {not_found: warn, anchors: warn, absolute_links: warn, unrecognized_links: warn}
+
+nav:
+  - Home: index.md
+  - Start here:
+      - Build a new app: guides/new_app_on_base.md
+      - Analytics and crash-report consent: guides/privacy_consent.md
+      - Create a feature: architecture/modular_feature_creation_guide.md
+      - Add it as a dependency: processes/releasing_the_library.md
+      - Troubleshooting: processes/troubleshooting.md
+  - Optional packages:
+      - Google and Apple sign-in: packages/social_login.md
+      - Subscriptions: packages/purchases.md
+  - How it works:
+      - Overview: architecture/architecture_deep_dive.md
+      - Networking and mock server: architecture/networking_and_mocking.md
+      - Database: architecture/database_schema.md
+      - Server-driven UI: architecture/sdui_and_feature_flags.md
+  - For the backend team:
+      - Request signing: architecture/hmac_session_keys.md
+      - Biometric login: architecture/biometric_login.md
+      - Google and Apple sign-in: architecture/social_login.md
+      - Subscriptions: architecture/subscriptions.md
+      - Account deletion: architecture/account_deletion.md
+  - Guidelines:
+      - Bloc and Cubit: guidelines/coding_guidelines_bloc_cubit.md
+      - Components: guidelines/component_catalog.md
+  - Decisions:
+      - adr/README.md

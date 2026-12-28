@@ -1,0 +1,195 @@
+name: Continuous Deployment (CD)
+
+# Test builds for Firebase App Distribution, and iOS builds for TestFlight,
+# started by hand. A `v*` tag does not run this workflow: production Android
+# belongs to release_production.yml, and both used to build the same version.
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: 'Flavor to build'
+        required: true
+        type: choice
+        options: [dev, qc, staging, production]
+        default: 'dev'
+      platform:
+        description: 'Platform to deploy'
+        required: true
+        type: choice
+        options: [android, ios, both]
+        default: 'both'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ inputs.flavor }}
+  cancel-in-progress: false
+
+env:
+  FLAVOR: ${{ inputs.flavor }}
+
+jobs:
+  deploy-android:
+    if: inputs.platform != 'ios'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Ruby (Fastlane)
+        uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      # The app takes its flavor and API from the .env compiled into it, so a
+      # build without the flavor's own file would be a dev build by another
+      # name. Secret names are not case-sensitive: ENV_DEV, ENV_QC, ...
+      - name: Write environment
+        env:
+          ENV_CONTENT: ${{ secrets[format('ENV_{0}', inputs.flavor)] }}
+        run: &write_env |
+          if [ -z "$ENV_CONTENT" ]; then
+            echo "::error::Secret ENV_$(printf '%s' "$FLAVOR" | tr '[:lower:]' '[:upper:]') is not set."
+            exit 1
+          fi
+          ENV_TMP="$RUNNER_TEMP/env.$FLAVOR"
+          trap 'rm -f "$ENV_TMP"' EXIT
+          printf '%s\n' "$ENV_CONTENT" > "$ENV_TMP"
+          ENV_FILE="$ENV_TMP" bash tools/setup_env.sh
+
+      - name: Write Firebase config
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          STRICT: '1'
+        run: bash tools/setup_firebase_config.sh
+
+      - name: Bootstrap & generate
+        run: &bootstrap |
+          export PATH="$PATH:$HOME/.pub-cache/bin"
+          dart pub global activate melos 7.5.1
+          melos run ci:setup
+
+      - name: Check production configuration
+        if: inputs.flavor == 'production'
+        run: &check_production |
+          dart run tools/check_build_env.dart --flavor production
+          dart run tools/check_ssl_config.dart --release
+
+      # App Distribution installs signed APKs only.
+      - name: Write signing config
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash tools/setup_android_signing.sh
+
+      - name: Deploy to Firebase App Distribution
+        env:
+          FIREBASE_APP_ID_ANDROID: ${{ secrets.FIREBASE_APP_ID_ANDROID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          cd apps/flutter_base_app
+          bundle exec fastlane android distribute_firebase "flavor:$FLAVOR"
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f apps/flutter_base_app/android/release.jks apps/flutter_base_app/android/key.properties
+
+  deploy-ios:
+    if: inputs.platform != 'android'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Ruby (Fastlane)
+        uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Write environment
+        env:
+          ENV_CONTENT: ${{ secrets[format('ENV_{0}', inputs.flavor)] }}
+        run: *write_env
+
+      - name: Write Firebase config
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
+          REQUIRE_IOS: '1'
+        run: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST_B64" ]; then
+            echo "::error::Secret GOOGLE_SERVICE_INFO_PLIST_B64 is not set."
+            exit 1
+          fi
+          bash tools/setup_firebase_config.sh
+
+      - name: Bootstrap & generate
+        run: *bootstrap
+
+      - name: Check production configuration
+        if: inputs.flavor == 'production'
+        run: *check_production
+
+      # The certificate and the profile must match the lane: ad hoc for
+      # Firebase App Distribution, App Store for TestFlight (production).
+      - name: Setup iOS signing
+        env:
+          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: bash tools/setup_ios_signing.sh
+
+      # `flutter build ipa` runs `pod install` itself, after pub get has
+      # written the Generated.xcconfig that the Podfile needs.
+      - name: Deploy to Firebase App Distribution
+        if: inputs.flavor != 'production'
+        env:
+          FIREBASE_APP_ID_IOS: ${{ secrets.FIREBASE_APP_ID_IOS }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          cd apps/flutter_base_app
+          bundle exec fastlane ios distribute_firebase "flavor:$FLAVOR"
+
+      - name: Deploy to TestFlight
+        if: inputs.flavor == 'production'
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_B64 }}
+        run: |
+          cd apps/flutter_base_app
+          bundle exec fastlane ios distribute_testflight
+
+      - name: Remove signing material
+        if: always()
+        run: bash tools/setup_ios_signing.sh --remove
