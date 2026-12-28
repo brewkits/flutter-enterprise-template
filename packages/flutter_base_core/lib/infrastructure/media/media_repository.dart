@@ -150,8 +150,8 @@ class MediaRepositoryImpl extends BaseRepository implements MediaRepository {
   Future<Media> _uploadFileToS3({
     required File file,
     required String presignedUrl,
-    String? purpose,
     required String s3Path,
+    String? purpose,
   }) async {
     if (presignedUrl.isEmpty) {
       throw Exception('The server sent no upload URL for ${path.basename(file.path)}');
