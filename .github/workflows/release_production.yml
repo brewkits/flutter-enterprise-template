@@ -107,7 +107,7 @@ jobs:
         run: bash tools/check_bundle_size.sh 32
 
       - name: Upload AAB
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: production-aab
           path: apps/flutter_base_app/build/app/outputs/bundle/productionRelease/app-production-release.aab
@@ -115,7 +115,7 @@ jobs:
       # Without these files, obfuscated crash reports cannot be read. Keep
       # them for at least as long as the release is in users' hands.
       - name: Upload Dart debug symbols
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: production-android-symbols-${{ github.ref_name }}
           path: apps/flutter_base_app/build/symbols/android
