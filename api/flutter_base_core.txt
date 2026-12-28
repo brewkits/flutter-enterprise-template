@@ -358,6 +358,7 @@ storage/database/daos/api_cache_dao.dart: class ApiCacheDao
 storage/database/daos/api_cache_dao.dart: function isCacheEntryExpired
 storage/database/daos/api_cache_dao.dart: library
 storage/database/daos/outbox_dao.dart: class OutboxDao
+storage/database/daos/outbox_dao.dart: class OutboxPurposeOffException
 storage/database/daos/outbox_dao.dart: library
 storage/database/database_key_provider.dart: class DatabaseKeyProvider
 storage/database/database_key_provider.dart: library

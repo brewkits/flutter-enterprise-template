@@ -48,6 +48,8 @@ interceptor/offline_cache_interceptor.dart: class OfflineCacheInterceptor
 interceptor/offline_cache_interceptor.dart: library
 interceptor/offline_write_interceptor.dart: class OfflineWriteInterceptor
 interceptor/offline_write_interceptor.dart: library
+interceptor/outbox_purpose_guard.dart: class OutboxPurposeGuard
+interceptor/outbox_purpose_guard.dart: library
 interceptor/refresh_token_interceptor.dart: class RefreshTokenInterceptor
 interceptor/refresh_token_interceptor.dart: library
 interceptor/replayable_body.dart: function makeBodyReplayable
@@ -76,6 +78,8 @@ outbox_notice.dart: class IOutboxNoticeSink
 outbox_notice.dart: class LogOutboxNoticeSink
 outbox_notice.dart: class OutboxNotice
 outbox_notice.dart: library
+outbox_purposes.dart: class OutboxPurposes
+outbox_purposes.dart: library
 outbox_sync_worker.dart: class OutboxSyncWorker
 outbox_sync_worker.dart: library
 pin_updater_service.dart: class PinUpdaterService

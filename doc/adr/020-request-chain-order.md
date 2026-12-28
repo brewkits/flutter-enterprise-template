@@ -35,9 +35,10 @@ Order, as `RestClient._buildApiDio` adds them:
 | 6 | **proactiveRefresh** | Refreshes a token that is about to expire, **before** headers and signature are built |
 | 7 | Header | Authorization and device headers from `TokenCache`. Refuses a request from an earlier session |
 | 8 | Hmac | Signs what 6 and 7 produced |
-| 9 | Retry | Retries transient failures |
-| 10 | CircuitBreaker | Counts each request once, even across retries |
-| 11 | RefreshToken | Answers a 401 with one shared refresh |
+| 9 | OutboxPurposeGuard | Refuses a purpose the user turned off, after every wait above and on each retry (ADR-025) |
+| 10 | Retry | Retries transient failures |
+| 11 | CircuitBreaker | Counts each request once, even across retries |
+| 12 | RefreshToken | Answers a 401 with one shared refresh |
 
 Rules:
 

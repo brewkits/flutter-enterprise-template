@@ -61,6 +61,27 @@ anything.
    Play data safety) still need to list what is collected. The base cannot
    fill those in.
 
+## Letting a user turn off a feature that syncs
+
+The consent above is about analytics and crash reports. For your own data that
+a user can switch off (a habit tracker, a location history), name the purpose
+on each request and turn it off with the setting:
+
+```dart
+options: Options(extra: {
+  'offline_write': true,
+  OfflineWriteInterceptor.purposeExtra: 'habit-tracking',
+});
+
+await di<OutboxPurposes>().turnOff('habit-tracking');
+```
+
+After that nothing of it is sent, not even what was queued while offline. Save
+your own setting first, and apply it again after each sign-in. Two things to
+watch: requests queued without the purpose are still sent, and the removed ones
+disappear from the outbox just like delivered ones, so mark your own unsent
+records yourself. The other limits are in [ADR-025](../adr/025-turning-a-purpose-off.md).
+
 ## When not to ask
 
 `AppExtensions(consentMode: ConsentMode.notRequired)` sends from the start

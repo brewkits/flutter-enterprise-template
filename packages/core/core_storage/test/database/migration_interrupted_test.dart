@@ -68,7 +68,7 @@ class _UpgradeSeenBy implements QueryExecutorUser {
 /// An app that is killed while its database is being upgraded must still
 /// open it at the next start: a step that ran is not run again.
 void main() {
-  for (final from in [1, 4, 8]) {
+  for (final from in [1, 4, 8, 9]) {
     test('killed after any statement of the upgrade from v$from: the next start finishes it', () async {
       final dir = await Directory.systemTemp.createTemp('migration_killed');
       addTearDown(() => dir.delete(recursive: true));

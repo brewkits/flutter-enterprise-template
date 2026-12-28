@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:core_network/interceptor/outbox_purpose_guard.dart';
 import 'package:core_network/outbox_account.dart';
 import 'package:core_network/outbox_notice.dart';
 import 'package:core_storage/database/app_database.dart';
@@ -81,6 +82,9 @@ class OfflineWriteInterceptor extends Interceptor {
         final OutboxItemsCompanion item;
         try {
           item = await _queueRequest(options, account);
+        } on OutboxPurposeOffException catch (e) {
+          // Ended here, never passed on: the device may well be online.
+          return handler.reject(OutboxPurposeGuard.error(options, e.purpose), true);
         } on Object catch (e) {
           // Not storable (e.g. a multipart upload). Let it fail as offline
           // rather than crash the request pipeline.
@@ -144,6 +148,9 @@ class OfflineWriteInterceptor extends Interceptor {
     try {
       final item = await _queueRequest(options, await _accountOf(options));
       return queuedResponse(options, item, 'Queued Offline (Fallback)');
+    } on OutboxPurposeOffException catch (e) {
+      Log.d('OfflineWriteInterceptor: ${options.path} is not queued: $e');
+      return null;
     } on Object catch (e) {
       Log.e('OfflineWriteInterceptor: Failed to queue request', error: e);
       return null;
@@ -180,6 +187,12 @@ class OfflineWriteInterceptor extends Interceptor {
   /// must be delivered in order or not at all, e.g. `order-<id>` for an order
   /// and its payment.
   static const groupExtra = 'outbox_group';
+
+  /// Request extra naming what the request is for, e.g. `habit-tracking` (see
+  /// `OutboxItems.purpose`). A user can turn a purpose off with
+  /// `OutboxPurposes`: its queued requests are deleted, and later ones, queued
+  /// or not, are refused.
+  static const purposeExtra = 'outbox_purpose';
 
   /// Request extra holding an [OutboxNotice] to show when the queued request
   /// is delivered (see `OutboxItems.notice`).
@@ -267,6 +280,7 @@ class OfflineWriteInterceptor extends Interceptor {
       idempotencyKey: Value(idempotencyKey),
       traceId: Value(traceId),
       groupKey: Value(options.extra[groupExtra] as String?),
+      purpose: Value(options.extra[purposeExtra] as String?),
       accountId: Value(account),
       notice: Value(switch (options.extra[noticeExtra]) {
         final OutboxNotice n => n.encode(),

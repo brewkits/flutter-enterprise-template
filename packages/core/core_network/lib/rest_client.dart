@@ -21,6 +21,7 @@ import 'package:core_network/interceptor/idempotency_interceptor.dart';
 import 'package:core_network/interceptor/mock_interceptor.dart';
 import 'package:core_network/interceptor/offline_cache_interceptor.dart';
 import 'package:core_network/interceptor/offline_write_interceptor.dart';
+import 'package:core_network/interceptor/outbox_purpose_guard.dart';
 import 'package:core_network/interceptor/refresh_token_interceptor.dart';
 import 'package:core_network/interceptor/retry_interceptor.dart';
 import 'package:core_network/interceptor/session_guard.dart';
@@ -346,6 +347,8 @@ class RestClient implements IRestClient {
           ),
         ),
       )
+      // Last before the request leaves, after every wait above.
+      ..add(OutboxPurposeGuard(_outboxDao, _outboxAccount))
       ..add(retryInterceptor)
       ..add(CircuitBreakerInterceptor())
       ..add(

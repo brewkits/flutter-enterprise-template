@@ -34,7 +34,7 @@ void main() {
     expect(schemaAdditions.keys.reduce((a, b) => a > b ? a : b), latest, reason: 'add the new step to schemaAdditions');
   });
 
-  for (var from = 1; from < 9; from++) {
+  for (final from in schemaAdditions.keys.map((added) => added - 1)) {
     test('a v$from database upgrades to the same schema as a fresh one and keeps its queued rows', () async {
       final dir = await Directory.systemTemp.createTemp('migration_v$from');
       addTearDown(() => dir.delete(recursive: true));
